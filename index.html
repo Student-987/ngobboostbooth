@@ -592,7 +592,11 @@
                   <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;">
                     <div style="flex:1;min-width:220px;">
                       <label class="field-label">ไฟล์ PNG พื้นใส</label>
-                      <input id="newFramePng" type="file" accept="image/png" />
+                      <input id="newFramePng" type="file" accept="image/png,image/jpeg,image/webp" />
+                      <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:600;color:var(--accent);cursor:pointer;">
+                        <input id="newFrameAutoCut" type="checkbox" checked style="width:15px;height:15px;min-height:15px;" />
+                        <span>เจาะช่องรูปให้โปร่งใสอัตโนมัติ (แก้ไฟล์ Canva ที่พื้นหลังไม่ใส)</span>
+                      </label>
                     </div>
                     <button class="btn-primary" style="min-height:42px;padding:10px 20px;font-size:13px;" onclick="uploadCanvaFrame()">บันทึกกรอบใหม่</button>
                   </div>
@@ -745,11 +749,14 @@
                   <label>สีพื้น <input id="edBgColor" type="color" value="#18181B" style="width:36px;height:30px;padding:2px;border-radius:6px;" /></label>
                   <label>สีขอบ <input id="edBorderColor" type="color" value="#F4F4F5" style="width:36px;height:30px;padding:2px;border-radius:6px;" /></label>
                 </div>
-                <button class="adm-btn-sm adm-btn-outline" onclick="regenerateEditorFramePng()">รีเฟรชลายกรอบตามสี</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="adm-btn-sm adm-btn-dark" onclick="punchEditorSlotsTransparent()">เจาะช่องใสตาม Slot</button>
+                  <button class="adm-btn-sm adm-btn-outline" onclick="regenerateEditorFramePng()">รีเฟรชลายกรอบตามสี</button>
+                </div>
               </div>
               <div style="margin-top:10px;">
                 <label class="field-label">หรืออัปโหลด PNG พื้นใสใหม่ทับ (ไม่บังคับ)</label>
-                <input id="edPngFile" type="file" accept="image/png" onchange="replaceEditorFramePng(this.files[0])" />
+                <input id="edPngFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="replaceEditorFramePng(this.files[0])" />
               </div>
             </div>
 
@@ -901,21 +908,147 @@
         });
       }
 
+      var GP_FRAMES_CACHE = null;
+      var GP_IDB_PROMISE = null;
+      function gpOpenFramesDb() {
+        if (GP_IDB_PROMISE) return GP_IDB_PROMISE;
+        GP_IDB_PROMISE = new Promise(function (resolve) {
+          if (typeof indexedDB === 'undefined') return resolve(null);
+          try {
+            var req = indexedDB.open('boostbooth_gp_db', 1);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) { resolve(null); }
+        });
+        return GP_IDB_PROMISE;
+      }
+
+      function gpIdbGet(key) {
+        return gpOpenFramesDb().then(function (db) {
+          if (!db) return null;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction('kv', 'readonly');
+              var req = tx.objectStore('kv').get(key);
+              req.onsuccess = function () { resolve(req.result || null); };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        });
+      }
+
+      function gpIdbSet(key, val) {
+        return gpOpenFramesDb().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction('kv', 'readwrite');
+              tx.objectStore('kv').put(val, key);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        });
+      }
+
+      function gpLoadFramesAsync() {
+        if (Array.isArray(GP_FRAMES_CACHE) && GP_FRAMES_CACHE.length > 0) {
+          return Promise.resolve(GP_FRAMES_CACHE);
+        }
+        return gpIdbGet(GP_STORAGE_KEYS.frames).then(function (idbFrames) {
+          if (Array.isArray(idbFrames) && idbFrames.length > 0) {
+            GP_FRAMES_CACHE = idbFrames;
+            return GP_FRAMES_CACHE;
+          }
+          try {
+            var raw = localStorage.getItem(GP_STORAGE_KEYS.frames);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                GP_FRAMES_CACHE = parsed;
+                gpIdbSet(GP_STORAGE_KEYS.frames, parsed);
+                return GP_FRAMES_CACHE;
+              }
+            }
+          } catch (e) {}
+          var starters = gpStarterFrameObjects();
+          GP_FRAMES_CACHE = starters;
+          gpSaveFrames(starters);
+          return starters;
+        });
+      }
+
       function gpLoadFrames() {
+        if (Array.isArray(GP_FRAMES_CACHE) && GP_FRAMES_CACHE.length > 0) return GP_FRAMES_CACHE;
         try {
           var raw = localStorage.getItem(GP_STORAGE_KEYS.frames);
           if (raw) {
             var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              GP_FRAMES_CACHE = parsed;
+              return parsed;
+            }
           }
         } catch (e) {}
         var starters = gpStarterFrameObjects();
-        gpSaveFrames(starters);
+        GP_FRAMES_CACHE = starters;
         return starters;
       }
 
       function gpSaveFrames(frames) {
-        try { localStorage.setItem(GP_STORAGE_KEYS.frames, JSON.stringify(frames)); } catch (e) {}
+        GP_FRAMES_CACHE = frames;
+        gpIdbSet(GP_STORAGE_KEYS.frames, frames);
+        try {
+          var serialized = JSON.stringify(frames);
+          if (serialized.length < 4000000) {
+            localStorage.setItem(GP_STORAGE_KEYS.frames, serialized);
+          }
+        } catch (e) {}
+      }
+
+      // Inspects whether slot interiors are opaque (e.g. Canva export without transparent bg) and optionally punches them transparent
+      function gpProcessUploadedFrameImage(img, slots, autoCutIfOpaque) {
+        var natW = img.naturalWidth || img.width || 1080;
+        var natH = img.naturalHeight || img.height || 1920;
+        var maxSide = 1920;
+        var scale = Math.min(1, maxSide / Math.max(natW, natH));
+        var w = Math.max(100, Math.round(natW * scale));
+        var h = Math.max(100, Math.round(natH * scale));
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        var ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, w, h);
+
+        var punchedCount = 0;
+        if (autoCutIfOpaque && Array.isArray(slots) && slots.length) {
+          slots.forEach(function (sl) {
+            var sx = Math.max(0, Math.round((sl.x / 100) * w));
+            var sy = Math.max(0, Math.round((sl.y / 100) * h));
+            var sw = Math.max(1, Math.min(w - sx, Math.round((sl.width / 100) * w)));
+            var sh = Math.max(1, Math.min(h - sy, Math.round((sl.height / 100) * h)));
+            // Sample a 5x5 grid inside the slot to detect if it's solid/opaque
+            var opaqueSamples = 0, totalSamples = 0;
+            for (var gy = 1; gy <= 5; gy++) {
+              for (var gx = 1; gx <= 5; gx++) {
+                var px = Math.min(w - 1, Math.max(0, Math.round(sx + (sw * gx) / 6)));
+                var py = Math.min(h - 1, Math.max(0, Math.round(sy + (sh * gy) / 6)));
+                var alpha = ctx.getImageData(px, py, 1, 1).data[3];
+                totalSamples++;
+                if (alpha >= 230) opaqueSamples++;
+              }
+            }
+            // If mostly opaque inside the slot, punch out a clean transparent window
+            if (opaqueSamples / Math.max(1, totalSamples) >= 0.75) {
+              ctx.clearRect(sx, sy, sw, sh);
+              punchedCount++;
+            }
+          });
+        }
+        return { width: w, height: h, dataUrl: c.toDataURL('image/png'), punchedCount: punchedCount };
       }
 
       function gpDataUrlToBlob(dataUrl, fallbackMime) {
@@ -942,9 +1075,10 @@
       }
 
       function gpRunLocal(fn, arg) {
-        return new Promise(function (resolve) {
-          var settings = gpLoadSettings();
-          var frames = gpLoadFrames();
+        return gpLoadFramesAsync().then(function (loadedFrames) {
+          return new Promise(function (resolve) {
+            var settings = gpLoadSettings();
+            var frames = loadedFrames || [];
           if (fn === 'getStandaloneBootstrap') {
             var dl = null;
             if (arg) {
@@ -1137,6 +1271,7 @@
             return;
           }
           resolve({});
+          });
         });
       }
 
@@ -1859,11 +1994,13 @@
               return new Promise(function (res) {
                 var im = new Image();
                 im.onload = function () { res(im); };
+                im.onerror = function () { res(null); };
                 im.src = src;
               });
             })).then(function (imgs) {
+              var validImgs = imgs.filter(Boolean);
               var slots = (frame.frame_layout && frame.frame_layout.length) ? frame.frame_layout : [{ x: 5, y: 5, width: 90, height: 90 }];
-              slots.forEach(function (slot, i) { drawCoverSlot(ctx, imgs[i % imgs.length], slot, c.width, c.height, bw, i + 1); });
+              if (validImgs.length) slots.forEach(function (slot, i) { drawCoverSlot(ctx, validImgs[i % validImgs.length], slot, c.width, c.height, bw, i + 1); });
               ctx.drawImage(frameImg, 0, 0, c.width, c.height);
               resolve(c.toDataURL('image/jpeg', 0.92));
             });
@@ -2909,14 +3046,43 @@
         rd.onload = function () {
           var im = new Image();
           im.onload = function () {
-            ED_STATE.width = im.naturalWidth || ED_STATE.width;
-            ED_STATE.height = im.naturalHeight || ED_STATE.height;
-            ED_STATE.preview_url = rd.result;
+            var processed = gpProcessUploadedFrameImage(im, ED_STATE.slots, true);
+            ED_STATE.width = processed.width;
+            ED_STATE.height = processed.height;
+            ED_STATE.preview_url = processed.dataUrl;
             renderEditorPreview();
+            if (processed.punchedCount > 0) {
+              showAdmBanner('เจาะช่องรูปโปร่งใสให้อัตโนมัติแล้ว ' + processed.punchedCount + ' ช่อง — กด Save Layout เพื่อบันทึกครับ', false);
+            }
           };
           im.src = rd.result;
         };
         rd.readAsDataURL(file);
+      }
+
+      function punchEditorSlotsTransparent() {
+        if (!ED_STATE || !ED_STATE.preview_url) return;
+        var im = new Image();
+        im.onload = function () {
+          var w = ED_STATE.width || im.naturalWidth || 1080;
+          var h = ED_STATE.height || im.naturalHeight || 1920;
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.drawImage(im, 0, 0, w, h);
+          (ED_STATE.slots || []).forEach(function (sl) {
+            ctx.clearRect(
+              Math.max(0, Math.round((sl.x / 100) * w)),
+              Math.max(0, Math.round((sl.y / 100) * h)),
+              Math.max(1, Math.round((sl.width / 100) * w)),
+              Math.max(1, Math.round((sl.height / 100) * h))
+            );
+          });
+          ED_STATE.preview_url = c.toDataURL('image/png');
+          renderEditorPreview();
+          showAdmBanner('เจาะช่องใสตาม Slot ทั้งหมดเรียบร้อย — กด Save Layout เพื่อบันทึกครับ', false);
+        };
+        im.src = ED_STATE.preview_url;
       }
 
       function saveFrameLayoutEditor() {
@@ -3113,32 +3279,46 @@
 
       function uploadCanvaFrame() {
         var file = document.getElementById('newFramePng').files[0];
-        if (!file) { showAdmBanner('กรุณาเลือกไฟล์ PNG พื้นใสก่อนครับ', true); return; }
+        if (!file) { showAdmBanner('กรุณาเลือกไฟล์รูปกรอบ (PNG/JPG/WebP) ก่อนครับ', true); return; }
         var presetKey = document.getElementById('newFramePreset').value;
         var filterEl = document.getElementById('newFrameFilter');
         var photoFilter = filterEl ? filterEl.value : 'none';
+        var autoCutEl = document.getElementById('newFrameAutoCut');
+        var autoCut = autoCutEl ? autoCutEl.checked : true;
         var layout = JSON.parse(JSON.stringify((GAS_LAYOUT_PRESETS[presetKey] || GAS_LAYOUT_PRESETS['1x1']).slots));
         var reader = new FileReader();
+        reader.onerror = function () {
+          showAdmBanner('อ่านไฟล์รูปไม่สำเร็จ กรุณาลองเลือกไฟล์ใหม่อีกครั้ง', true);
+        };
         reader.onload = function () {
           var img = new Image();
+          img.onerror = function () {
+            showAdmBanner('ไฟล์นี้เปิดเป็นรูปภาพไม่ได้ กรุณาใช้ PNG / JPG / WebP', true);
+          };
           img.onload = function () {
-            var name = document.getElementById('newFrameName').value.trim() || 'Canva Frame';
+            var processed = gpProcessUploadedFrameImage(img, layout, autoCut);
+            var name = document.getElementById('newFrameName').value.trim() || file.name.replace(/\.[^.]+$/, '') || 'Canva Frame';
             gasRun('saveFrameRecord', {
               frame_name: name,
               category: document.getElementById('newFrameCat').value.trim() || 'Event',
-              width: img.naturalWidth,
-              height: img.naturalHeight,
+              width: processed.width,
+              height: processed.height,
               frame_layout: layout,
               photo_filter: photoFilter === 'vintage_bw_90s' ? 'vintage_bw_90s' : 'none',
-              pngBase64: reader.result,
+              pngBase64: processed.dataUrl,
               is_active: true,
             }).then(function () {
               document.getElementById('newFramePng').value = '';
               document.getElementById('newFrameName').value = '';
-              addAdminLog('UPLOAD_FRAME', name);
+              addAdminLog('UPLOAD_FRAME', name + (processed.punchedCount ? ' (auto-cut ' + processed.punchedCount + ' slots)' : ''));
               refreshKioskFramesSilent();
               openAdmin('frames');
-              showAdmBanner('อัปโหลดกรอบ "' + name + '" เรียบร้อยครับ', false);
+              showAdmBanner(
+                processed.punchedCount > 0
+                  ? ('อัปโหลด "' + name + '" และเจาะช่องรูปโปร่งใสให้อัตโนมัติแล้ว ' + processed.punchedCount + ' ช่องครับ!')
+                  : ('อัปโหลดกรอบ "' + name + '" เรียบร้อยครับ'),
+                false
+              );
             });
           };
           img.src = reader.result;
