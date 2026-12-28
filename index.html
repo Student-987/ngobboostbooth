@@ -1607,53 +1607,84 @@
         }
       }
 
+      function normalizeBurstSlots(burstsBySlot, fallbackPhotos, slotCount) {
+        var out = [];
+        var src = Array.isArray(burstsBySlot) ? burstsBySlot : [];
+        var photos = Array.isArray(fallbackPhotos) ? fallbackPhotos : [];
+        for (var i = 0; i < slotCount; i++) {
+          var b = src[i];
+          if (Array.isArray(b) && b.length > 0) {
+            out.push(b.filter(Boolean));
+          } else if (src.length > 0 && Array.isArray(src[i % src.length]) && src[i % src.length].length > 0) {
+            out.push(src[i % src.length].filter(Boolean));
+          } else if (photos.length > 0) {
+            out.push([photos[i % photos.length]]);
+          } else {
+            out.push([]);
+          }
+        }
+        return out;
+      }
+
       function encodeFramedGifDataUrl(burstsBySlot, frame) {
         return new Promise(function (resolve) {
-          if (!window.__gifenc || !burstsBySlot.length) return resolve(null);
+          if (!window.__gifenc) return resolve(null);
           var frameImg = new Image();
           frameImg.crossOrigin = 'anonymous';
           frameImg.onload = function () {
             var baseW = frame.width || frameImg.naturalWidth || 960;
             var baseH = frame.height || frameImg.naturalHeight || 1200;
-            var targetW = Math.min(540, baseW);
+            var targetW = Math.min(480, baseW);
             var targetH = Math.round((baseH / baseW) * targetW);
             var c = document.createElement('canvas');
             c.width = targetW; c.height = targetH;
             var ctx = c.getContext('2d', { willReadFrequently: true });
             var slots = (frame.frame_layout && frame.frame_layout.length) ? frame.frame_layout : [{ x: 5, y: 5, width: 90, height: 90 }];
-            var seqs = slots.map(function (_, i) {
-              var raw = burstsBySlot[i % burstsBySlot.length];
+            var norm = normalizeBurstSlots(burstsBySlot, state.capturedPhotos, slots.length);
+            var seqs = norm.map(function (raw) {
+              if (!raw.length) return [];
               return raw.length > 2 ? raw.concat(raw.slice(1, -1).reverse()) : raw;
             });
             var unique = [];
-            seqs.forEach(function (sq) { sq.forEach(function (u) { if (unique.indexOf(u) === -1) unique.push(u); }); });
+            seqs.forEach(function (sq) { sq.forEach(function (u) { if (u && unique.indexOf(u) === -1) unique.push(u); }); });
+            if (!unique.length) return resolve(null);
             var cache = {};
             Promise.all(unique.map(function (u) {
               return new Promise(function (res) {
-                var im = new Image(); im.onload = function () { cache[u] = im; res(); }; im.src = u;
+                var im = new Image();
+                im.onload = function () { cache[u] = im; res(); };
+                im.onerror = function () { res(); };
+                im.src = u;
               });
             })).then(function () {
-              var total = Math.max.apply(null, seqs.map(function (s) { return s.length; }));
-              var gif = window.__gifenc.GIFEncoder();
-              for (var i = 0; i < total; i++) {
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, targetW, targetH);
-                slots.forEach(function (sl, si) {
-                  var sq = seqs[si];
-                  var mapped = total > 1 ? Math.round((i / (total - 1)) * (sq.length - 1)) : 0;
-                  if (cache[sq[mapped]]) drawCoverSlot(ctx, cache[sq[mapped]], sl, targetW, targetH);
-                });
-                ctx.drawImage(frameImg, 0, 0, targetW, targetH);
-                var imgData = ctx.getImageData(0, 0, targetW, targetH);
-                var pal = window.__gifenc.quantize(imgData.data, 256);
-                var idxArr = window.__gifenc.applyPalette(imgData.data, pal);
-                gif.writeFrame(idxArr, targetW, targetH, { palette: pal, delay: 140 });
+              try {
+                var total = Math.max.apply(null, seqs.map(function (s) { return s.length || 1; }));
+                var gif = window.__gifenc.GIFEncoder();
+                var bw = isGasBwFilm(frame);
+                for (var i = 0; i < total; i++) {
+                  ctx.fillStyle = '#FFFFFF';
+                  ctx.fillRect(0, 0, targetW, targetH);
+                  slots.forEach(function (sl, si) {
+                    var sq = seqs[si];
+                    if (!sq || !sq.length) return;
+                    var mapped = total > 1 ? Math.round((i / (total - 1)) * (sq.length - 1)) : 0;
+                    if (cache[sq[mapped]]) drawCoverSlot(ctx, cache[sq[mapped]], sl, targetW, targetH, bw, (i + 1) * 17 + si);
+                  });
+                  ctx.drawImage(frameImg, 0, 0, targetW, targetH);
+                  var imgData = ctx.getImageData(0, 0, targetW, targetH);
+                  var pal = window.__gifenc.quantize(imgData.data, 128);
+                  var idxArr = window.__gifenc.applyPalette(imgData.data, pal);
+                  gif.writeFrame(idxArr, targetW, targetH, { palette: pal, delay: 140 });
+                }
+                gif.finish();
+                var blob = new Blob([gif.bytes().buffer], { type: 'image/gif' });
+                var rd = new FileReader();
+                rd.onload = function () { resolve(rd.result); };
+                rd.onerror = function () { resolve(null); };
+                rd.readAsDataURL(blob);
+              } catch (e) {
+                resolve(null);
               }
-              gif.finish();
-              var blob = new Blob([gif.bytes().buffer], { type: 'image/gif' });
-              var rd = new FileReader();
-              rd.onload = function () { resolve(rd.result); };
-              rd.readAsDataURL(blob);
             });
           };
           frameImg.onerror = function () { resolve(null); };
@@ -1661,26 +1692,29 @@
         });
       }
 
-      function encodeFramedLoopVideoDataUrl(burstsBySlot, frame) {
+      function encodeFramedLoopVideoDataUrl(burstsBySlot, frame, onProgress) {
         return new Promise(function (resolve) {
+          var notify = typeof onProgress === 'function' ? onProgress : function () {};
           var canRecord = typeof MediaRecorder !== 'undefined';
           var cProbe = document.createElement('canvas');
           if (!canRecord || typeof cProbe.captureStream !== 'function') {
+            notify(60, 'กำลังสร้างไฟล์ภาพเคลื่อนไหว GIF...');
             return encodeFramedGifDataUrl(burstsBySlot, frame).then(function (gifUrl) {
               resolve(gifUrl ? { dataUrl: gifUrl, mimeType: 'image/gif', ext: 'gif' } : null);
             });
           }
-          var fmtCandidates = [
+          var allCandidates = [
             { mime: 'video/mp4;codecs=avc1.42E028', clean: 'video/mp4', ext: 'mp4' },
             { mime: 'video/mp4;codecs=avc1.640028', clean: 'video/mp4', ext: 'mp4' },
             { mime: 'video/mp4', clean: 'video/mp4', ext: 'mp4' },
-            { mime: 'video/webm;codecs=vp9', clean: 'video/webm', ext: 'webm' },
             { mime: 'video/webm;codecs=vp8', clean: 'video/webm', ext: 'webm' },
             { mime: 'video/webm', clean: 'video/webm', ext: 'webm' }
-          ].filter(function (cand) {
+          ];
+          var fmtCandidates = allCandidates.filter(function (cand) {
             return !MediaRecorder.isTypeSupported || MediaRecorder.isTypeSupported(cand.mime);
-          });
+          }).slice(0, 3);
           if (!fmtCandidates.length) {
+            notify(60, 'กำลังสร้างไฟล์ภาพเคลื่อนไหว GIF...');
             return encodeFramedGifDataUrl(burstsBySlot, frame).then(function (gifUrl) {
               resolve(gifUrl ? { dataUrl: gifUrl, mimeType: 'image/gif', ext: 'gif' } : null);
             });
@@ -1698,19 +1732,25 @@
             var bw = isGasBwFilm(frame);
 
             var slots = (frame.frame_layout && frame.frame_layout.length) ? frame.frame_layout : [{ x: 5, y: 5, width: 90, height: 90 }];
-            var seqs = slots.map(function (_, i) {
-              var raw = burstsBySlot[i % burstsBySlot.length];
+            var norm = normalizeBurstSlots(burstsBySlot, state.capturedPhotos, slots.length);
+            var seqs = norm.map(function (raw) {
+              if (!raw.length) return [];
               return raw.length > 2 ? raw.concat(raw.slice(1, -1).reverse()) : raw;
             });
             var unique = [];
-            seqs.forEach(function (sq) { sq.forEach(function (u) { if (unique.indexOf(u) === -1) unique.push(u); }); });
+            seqs.forEach(function (sq) { sq.forEach(function (u) { if (u && unique.indexOf(u) === -1) unique.push(u); }); });
+            if (!unique.length) return resolve(null);
+
             var cache = {};
             Promise.all(unique.map(function (u) {
               return new Promise(function (res) {
-                var im = new Image(); im.onload = function () { cache[u] = im; res(); }; im.onerror = function () { res(); }; im.src = u;
+                var im = new Image();
+                im.onload = function () { cache[u] = im; res(); };
+                im.onerror = function () { res(); };
+                im.src = u;
               });
             })).then(function () {
-              var total = Math.max.apply(null, seqs.map(function (s) { return s.length; }));
+              var total = Math.max.apply(null, seqs.map(function (s) { return s.length || 1; }));
               var rendered = [];
               for (var i = 0; i < total; i++) {
                 var fc = document.createElement('canvas');
@@ -1720,15 +1760,19 @@
                 fctx.fillRect(0, 0, targetW, targetH);
                 slots.forEach(function (sl, si) {
                   var sq = seqs[si];
+                  if (!sq || !sq.length) return;
                   var mapped = total > 1 ? Math.round((i / (total - 1)) * (sq.length - 1)) : 0;
                   if (cache[sq[mapped]]) drawCoverSlot(fctx, cache[sq[mapped]], sl, targetW, targetH, bw, (i + 1) * 17 + si);
                 });
                 fctx.drawImage(frameImg, 0, 0, targetW, targetH);
                 rendered.push(fc);
               }
+              if (!rendered.length) return resolve(null);
 
+              var durationMs = 15000;
               function tryCandidate(idx) {
                 if (idx >= fmtCandidates.length) {
+                  notify(80, 'กำลังสร้างไฟล์ภาพเคลื่อนไหวสำรอง (GIF)...');
                   return encodeFramedGifDataUrl(burstsBySlot, frame).then(function (gifUrl) {
                     resolve(gifUrl ? { dataUrl: gifUrl, mimeType: 'image/gif', ext: 'gif' } : null);
                   });
@@ -1736,51 +1780,95 @@
                 var chosen = fmtCandidates[idx];
                 var c = document.createElement('canvas');
                 c.width = targetW; c.height = targetH;
+                c.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;';
+                document.body.appendChild(c);
                 var ctx = c.getContext('2d');
                 ctx.drawImage(rendered[0], 0, 0);
-                var stream = c.captureStream(25);
-                var chunks = [];
+
+                var stream;
                 var rec;
-                try {
-                  rec = new MediaRecorder(stream, { mimeType: chosen.mime, videoBitsPerSecond: 3500000 });
-                } catch (err) {
-                  stream.getTracks().forEach(function (t) { t.stop(); });
-                  return tryCandidate(idx + 1);
-                }
+                var iv = null;
+                var stopWatch = null;
                 var finished = false;
-                rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-                rec.onerror = function () {
+                var chunks = [];
+
+                function cleanup() {
+                  if (iv) { clearInterval(iv); iv = null; }
+                  if (stopWatch) { clearTimeout(stopWatch); stopWatch = null; }
+                  try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+                  try { if (c.parentNode) c.parentNode.removeChild(c); } catch (e) {}
+                }
+
+                function failNext() {
                   if (finished) return;
                   finished = true;
-                  stream.getTracks().forEach(function (t) { t.stop(); });
+                  cleanup();
                   tryCandidate(idx + 1);
+                }
+
+                try {
+                  stream = c.captureStream(25);
+                  rec = new MediaRecorder(stream, { mimeType: chosen.mime, videoBitsPerSecond: 2500000 });
+                } catch (err) {
+                  return failNext();
+                }
+
+                rec.ondataavailable = function (ev) {
+                  if (ev.data && ev.data.size > 0) chunks.push(ev.data);
                 };
+                rec.onerror = function () { failNext(); };
                 rec.onstop = function () {
                   if (finished) return;
                   finished = true;
-                  stream.getTracks().forEach(function (t) { t.stop(); });
+                  cleanup();
                   var blob = new Blob(chunks, { type: chosen.clean });
                   if (blob.size <= 1024) {
                     return tryCandidate(idx + 1);
                   }
                   var rd = new FileReader();
                   rd.onload = function () { resolve({ dataUrl: rd.result, mimeType: chosen.clean, ext: chosen.ext }); };
+                  rd.onerror = function () { tryCandidate(idx + 1); };
                   rd.readAsDataURL(blob);
                 };
-                rec.start(250);
+
+                try {
+                  rec.start(500);
+                } catch (err) {
+                  return failNext();
+                }
+
                 var startT = Date.now();
-                var iv = setInterval(function () {
+                var checkedData = false;
+                iv = setInterval(function () {
                   var elapsed = Date.now() - startT;
-                  var pct = Math.min(99, Math.round((elapsed / 15000) * 100));
-                  var statusEl = document.getElementById('processStatus');
-                  if (statusEl) statusEl.textContent = 'Rendering Photo & 15s Loop Video... (' + pct + '%)';
+                  var pct = Math.min(99, Math.round((elapsed / durationMs) * 100));
+                  notify(pct, 'กำลังสร้างคลิปวน 15 วินาที... (' + pct + '%)');
                   var fIdx = Math.floor(elapsed / 140) % rendered.length;
                   ctx.drawImage(rendered[fIdx], 0, 0);
-                  if (elapsed >= 15000) {
-                    clearInterval(iv);
+
+                  // Fast-fail broken browser codecs in ~2.5s instead of waiting 15s per codec
+                  if (!checkedData && elapsed >= 2500) {
+                    checkedData = true;
                     try { if (rec.state === 'recording') rec.requestData(); } catch (e) {}
+                    if (chunks.length === 0) {
+                      setTimeout(function () {
+                        if (!finished && chunks.length === 0) {
+                          try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {}
+                          failNext();
+                        }
+                      }, 400);
+                    }
+                  }
+
+                  if (elapsed >= durationMs) {
+                    clearInterval(iv);
+                    iv = null;
+                    try { if (rec.state === 'recording') rec.requestData(); } catch (e) {}
+                    stopWatch = setTimeout(function () {
+                      failNext();
+                    }, 1800);
                     setTimeout(function () {
-                      try { if (rec.state !== 'inactive') rec.stop(); } catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); tryCandidate(idx + 1); }
+                      try { if (rec.state !== 'inactive') rec.stop(); else failNext(); } catch (e) { failNext(); }
                     }, 80);
                   }
                 }, 40);
@@ -1793,18 +1881,33 @@
         });
       }
 
+      function setBgVideoBanner(text, done) {
+        var el = document.getElementById('bgVideoStatusBanner');
+        if (!el) return;
+        if (!text) {
+          el.classList.add('hidden');
+          return;
+        }
+        el.classList.remove('hidden');
+        el.textContent = text;
+        el.style.background = done ? '#ecfdf5' : '#fdf2f4';
+        el.style.borderColor = done ? '#a7f3d0' : '#f5cdd4';
+        el.style.color = done ? '#065f46' : 'var(--accent)';
+      }
+
       function proceedToGenerate() {
         showView('processing');
         var frame = state.selectedFrame;
-        document.getElementById('processStatus').textContent = 'Rendering Framed Photo & 15s Loop Video...';
-        Promise.all([
-          state.composedPhotoUrl ? Promise.resolve(state.composedPhotoUrl) : composeFramedImage(state.capturedPhotos, frame, 1400),
-          encodeFramedLoopVideoDataUrl(state.gifBurstsBySlot, frame)
-        ]).then(function (results) {
-          var photoUrl = results[0];
-          var videoRes = results[1];
-          document.getElementById('processStatus').textContent = 'Saving to Google Drive...';
-          gasRun('createBoothSession', { selected_frame_id: frame.frame_id }).then(function (session) {
+        var statusEl = document.getElementById('processStatus');
+        if (statusEl) statusEl.textContent = 'กำลังจัดวางภาพลงกรอบ...';
+
+        var photoPromise = state.composedPhotoUrl
+          ? Promise.resolve(state.composedPhotoUrl)
+          : composeFramedImage(state.capturedPhotos, frame, 1400);
+
+        photoPromise.then(function (photoUrl) {
+          if (statusEl) statusEl.textContent = 'กำลังเตรียมหน้า AirDrop และดาวน์โหลด...';
+          return gasRun('createBoothSession', { selected_frame_id: frame.frame_id }).then(function (session) {
             var uploads = state.capturedPhotos.map(function (rawUrl, idx) {
               return gasRun('saveMediaUpload', {
                 session_id: session.session_id,
@@ -1823,21 +1926,66 @@
                 base64Data: photoUrl,
               })
             );
-            if (videoRes && videoRes.dataUrl) {
-              uploads.push(gasRun('saveMediaUpload', {
-                session_id: session.session_id,
-                media_type: 'gif',
-                file_name: session.session_id + '_loop.' + videoRes.ext,
-                mime_type: videoRes.mimeType,
-                base64Data: videoRes.dataUrl,
-              }));
-            }
-            Promise.all(uploads).then(function (uploadedItems) {
+            return Promise.all(uploads).then(function (uploadedItems) {
+              var readyMedia = (uploadedItems || []).filter(Boolean);
               gasRun('updateSessionStatus', { session_id: session.session_id, session_status: 'ready' });
-              renderSessionSharePane('kioskSharePane', session, uploadedItems || [], frame.frame_name || '');
+              renderSessionSharePane('kioskSharePane', session, readyMedia, frame.frame_name || '');
+              var pane = document.getElementById('kioskSharePane');
+              if (pane && !document.getElementById('bgVideoStatusBanner')) {
+                var banner = document.createElement('div');
+                banner.id = 'bgVideoStatusBanner';
+                banner.style.cssText = 'padding:10px 14px;margin-bottom:12px;border-radius:12px;border:1px solid #f5cdd4;background:#fdf2f4;color:var(--accent);font-size:13px;font-weight:600;';
+                banner.textContent = 'รูปภาพพร้อม AirDrop แล้ว! กำลังสร้างคลิปวน 15 วินาทีอยู่เบื้องหลัง...';
+                pane.insertBefore(banner, pane.firstChild);
+              }
               showView('qr');
+
+              // Render 15s loop video in the background so photos are ready immediately (~1s)
+              var mySessionId = session.session_id;
+              encodeFramedLoopVideoDataUrl(state.gifBurstsBySlot, frame, function (pct, msg) {
+                if (state.activeShareSessionId !== mySessionId) return;
+                setBgVideoBanner('รูปภาพพร้อม AirDrop แล้ว · ' + (msg || ('กำลังสร้างคลิปวน 15 วินาที... (' + pct + '%)')), false);
+              }).then(function (videoRes) {
+                if (!videoRes || !videoRes.dataUrl) {
+                  if (state.activeShareSessionId === mySessionId) {
+                    setBgVideoBanner('รูปภาพพร้อมใช้งานแล้ว (เบราว์เซอร์นี้สร้างคลิปอัตโนมัติไม่สำเร็จ)', false);
+                  }
+                  return;
+                }
+                return gasRun('saveMediaUpload', {
+                  session_id: session.session_id,
+                  media_type: 'gif',
+                  file_name: session.session_id + '_loop.' + videoRes.ext,
+                  mime_type: videoRes.mimeType,
+                  base64Data: videoRes.dataUrl,
+                }).then(function (vidItem) {
+                  if (state.activeShareSessionId !== mySessionId) return;
+                  var prevSel = Object.assign({}, window.__stationSelectedIds || {});
+                  var nextMedia = readyMedia.concat(vidItem ? [vidItem] : []);
+                  if (vidItem && vidItem.media_id) prevSel[String(vidItem.media_id)] = true;
+                  renderSessionSharePane('kioskSharePane', session, nextMedia, frame.frame_name || '');
+                  window.__stationSelectedIds = prevSel;
+                  updateStationSelectionUI();
+                  var p2 = document.getElementById('kioskSharePane');
+                  if (p2 && !document.getElementById('bgVideoStatusBanner')) {
+                    var b2 = document.createElement('div');
+                    b2.id = 'bgVideoStatusBanner';
+                    b2.style.cssText = 'padding:10px 14px;margin-bottom:12px;border-radius:12px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:600;';
+                    b2.textContent = 'สร้างคลิปวน 15 วินาทีเสร็จแล้ว! เพิ่มลงในรายการด้านล่างเรียบร้อยครับ';
+                    p2.insertBefore(b2, p2.firstChild);
+                  } else {
+                    setBgVideoBanner('สร้างคลิปวน 15 วินาทีเสร็จแล้ว! เพิ่มลงในรายการด้านล่างเรียบร้อยครับ', true);
+                  }
+                });
+              }).catch(function () {
+                if (state.activeShareSessionId === mySessionId) {
+                  setBgVideoBanner('รูปภาพพร้อมใช้งานแล้ว (สร้างคลิปเบื้องหลังไม่สำเร็จ)', false);
+                }
+              });
             });
           });
+        }).catch(function () {
+          showView('preview');
         });
       }
 
@@ -2035,6 +2183,7 @@
           return oa !== ob ? oa - ob : String(a.file_name).localeCompare(String(b.file_name));
         });
         var hasBroken = mediaList.some(isGasBrokenMedia);
+        state.activeShareSessionId = s.session_id;
         window.__stationActiveMedia = mediaList;
         window.__stationSelectedIds = {};
         mediaList.forEach(function (m) {
