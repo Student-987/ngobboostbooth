@@ -225,6 +225,65 @@
         padding: 8px 12px; font-size: 14px; background: #ffffff; color: var(--text); font-family: inherit;
       }
       label.field-label { display: block; font-size: 12px; font-weight: 600; color: #3f3f46; margin-bottom: 6px; }
+
+      /* BoostBooth Admin Console */
+      .adm-shell { display:grid; grid-template-columns:230px minmax(0,1fr); gap:20px; align-items:start; }
+      @media (max-width: 900px) { .adm-shell { grid-template-columns:1fr; } }
+      .adm-sidebar { background:#fff; border:1px solid var(--border); border-radius:18px; padding:14px; position:sticky; top:16px; }
+      @media (max-width: 900px) { .adm-sidebar { position:static; display:flex; flex-wrap:wrap; gap:6px; align-items:center; } .adm-sb-head { width:100%; margin-bottom:4px !important; } }
+      .adm-sb-head { padding:6px 10px 12px; border-bottom:1px solid var(--border); margin-bottom:10px; }
+      .adm-tab-btn {
+        width:100%; display:flex; align-items:center; gap:9px; padding:10px 12px; border-radius:11px;
+        border:none; background:transparent; color:#52525b; font-size:13px; font-weight:600; cursor:pointer; text-align:left; transition:background .12s, color .12s;
+      }
+      @media (max-width: 900px) { .adm-tab-btn { width:auto; padding:8px 12px; font-size:12px; } }
+      .adm-tab-btn:hover { background:var(--tint); color:var(--accent); }
+      .adm-tab-btn.active { background:#18181b; color:#fff; }
+      .adm-kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
+      .adm-kpi { background:#fff; border:1px solid var(--border); border-radius:16px; padding:18px; }
+      .adm-kpi-val { font-family:"Outfit",sans-serif; font-size:30px; font-weight:700; color:#09090b; line-height:1.1; margin-top:4px; }
+      .adm-theme-pill { display:inline-flex; gap:4px; padding:4px; border-radius:11px; background:#f4f4f5; border:1px solid var(--border); }
+      .adm-theme-btn { border:none; background:transparent; color:#52525b; font-size:12px; font-weight:600; padding:7px 14px; border-radius:8px; cursor:pointer; }
+      .adm-theme-btn.active { background:#fff; color:#09090b; box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+      .adm-preset-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px; }
+      .adm-preset-card {
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px 10px;
+        border-radius:14px; border:1px solid var(--border-strong); background:#fff; cursor:pointer; text-align:center;
+        transition:border-color .15s, background .15s, transform .1s;
+      }
+      .adm-preset-card:hover { border-color:var(--accent); background:var(--tint); transform:translateY(-1px); }
+      .adm-frame-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; margin-top:16px; }
+      .adm-frame-card { background:#fff; border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+      .adm-frame-thumb {
+        height:220px; display:flex; align-items:center; justify-content:center; padding:14px;
+        background-image: linear-gradient(45deg,#f4f4f5 25%,transparent 25%), linear-gradient(-45deg,#f4f4f5 25%,transparent 25%), linear-gradient(45deg,transparent 75%,#f4f4f5 75%), linear-gradient(-45deg,transparent 75%,#f4f4f5 75%);
+        background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; border-bottom:1px solid var(--border);
+      }
+      .adm-frame-thumb img { max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 6px 18px rgba(0,0,0,0.12); border-radius:4px; }
+      .adm-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+      .adm-badge-on { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+      .adm-badge-off { background:#f4f4f5; color:#71717a; border:1px solid #e4e4e7; }
+      .adm-modal-backdrop {
+        position:fixed; inset:0; background:rgba(9,9,11,0.58); backdrop-filter:blur(4px);
+        display:flex; align-items:center; justify-content:center; padding:20px; z-index:999;
+      }
+      .adm-modal {
+        background:#fff; border-radius:20px; width:100%; max-width:960px; max-height:92vh; overflow:auto;
+        padding:24px; box-shadow:0 24px 60px rgba(0,0,0,0.28);
+      }
+      .adm-slot-box {
+        position:absolute; border:2px dashed var(--accent); background:rgba(122,28,44,0.16);
+        display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px;
+        text-shadow:0 1px 4px rgba(0,0,0,0.6); box-sizing:border-box;
+      }
+      .adm-btn-sm { min-height:34px; padding:6px 12px; border-radius:9px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
+      .adm-btn-outline { background:#fff; border:1px solid var(--border-strong); color:#18181b; }
+      .adm-btn-outline:hover { background:var(--tint); border-color:var(--accent); color:var(--accent); }
+      .adm-btn-dark { background:#18181b; border:none; color:#fff; }
+      .adm-btn-dark:hover { background:#27272a; }
+      .adm-btn-danger { background:#fff; border:1px solid #fecaca; color:#b91c1c; }
+      .adm-btn-danger:hover { background:#fef2f2; }
+      .adm-log-row { font-family:"JetBrains Mono",monospace; font-size:12px; padding:9px 12px; border-bottom:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
     </style>
   </head>
   <body>
@@ -417,117 +476,323 @@
       </section>
 
       <!-- VIEW: ADMIN DASHBOARD -->
-      <section id="view-admin" class="hidden container" style="flex:1;padding-top:24px;padding-bottom:56px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
-          <h2 class="font-display" style="margin:0;font-size:24px;">Admin Console</h2>
-          <button class="btn-primary" style="min-height:42px;padding:8px 18px;font-size:13px;" onclick="showView('welcome')">Open Kiosk</button>
-        </div>
+      <section id="view-admin" class="hidden container" style="flex:1;padding-top:22px;padding-bottom:60px;">
+        <div class="adm-shell">
+          <!-- Sidebar -->
+          <aside class="adm-sidebar">
+            <div class="adm-sb-head">
+              <div class="font-display" style="font-size:18px;font-weight:700;color:#09090b;">BoostBooth</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Admin Console</div>
+            </div>
+            <button class="adm-tab-btn" data-admtab="dashboard" onclick="switchAdminTab('dashboard')">Dashboard</button>
+            <button class="adm-tab-btn active" data-admtab="frames" onclick="switchAdminTab('frames')">Frame Manager</button>
+            <button class="adm-tab-btn" data-admtab="sessions" onclick="switchAdminTab('sessions')">Session Manager</button>
+            <button class="adm-tab-btn" data-admtab="files" onclick="switchAdminTab('files')">File Manager</button>
+            <button class="adm-tab-btn" data-admtab="settings" onclick="switchAdminTab('settings')">Settings</button>
+            <button class="adm-tab-btn" data-admtab="logs" onclick="switchAdminTab('logs')">System Logs</button>
+            <button class="adm-tab-btn" data-admtab="gas" onclick="switchAdminTab('gas')">GAS &amp; Bridge Setup</button>
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;width:100%;">
+              <button class="btn-primary" style="min-height:40px;padding:8px 14px;font-size:13px;width:100%;" onclick="showView('welcome')">Open Kiosk</button>
+              <button class="btn-secondary" style="min-height:38px;padding:6px 14px;font-size:12px;width:100%;" onclick="openStation()">Staff Station</button>
+            </div>
+          </aside>
 
-        <div class="card" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <div>
-            <strong style="color:var(--accent);">Google Sheets &amp; Drive Connection</strong>
-            <div id="adminStatsText" style="font-size:13px;color:var(--muted);margin-top:4px;">Loading...</div>
-          </div>
-          <button class="btn-primary" style="min-height:42px;padding:10px 18px;font-size:13px;" onclick="initGasSheets()">Initialize / Verify Sheets &amp; Drive</button>
-        </div>
+          <!-- Main Content -->
+          <div style="min-width:0;">
+            <div id="admBanner" class="hidden" style="padding:11px 14px;margin-bottom:16px;border-radius:12px;font-size:13px;font-weight:600;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;"></div>
 
-        <!-- Welcome Screen Editor -->
-        <div class="card" style="margin-bottom:20px;">
-          <h3 class="font-display" style="margin:0 0 14px;">Welcome Screen &amp; Decorative Images</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
-            <div>
-              <label class="field-label">Booth Name</label>
-              <input id="admBoothName" />
+            <!-- TAB: DASHBOARD -->
+            <div id="admPane-dashboard" class="hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                <div>
+                  <h2 class="font-display" style="margin:0;font-size:24px;">Dashboard</h2>
+                  <p id="adminStatsText" style="margin:4px 0 0;font-size:13px;color:var(--muted);">Loading...</p>
+                </div>
+                <span id="admModeBadge" class="adm-badge adm-badge-off">Local Browser Mode</span>
+              </div>
+              <div class="adm-kpi-grid">
+                <div class="adm-kpi"><div style="font-size:12px;color:var(--muted);font-weight:600;">Total Sessions</div><div id="kpiSessions" class="adm-kpi-val">0</div></div>
+                <div class="adm-kpi"><div style="font-size:12px;color:var(--muted);font-weight:600;">Framed Photos</div><div id="kpiPhotos" class="adm-kpi-val">0</div></div>
+                <div class="adm-kpi"><div style="font-size:12px;color:var(--muted);font-weight:600;">15s Loop Videos</div><div id="kpiVideos" class="adm-kpi-val">0</div></div>
+                <div class="adm-kpi"><div style="font-size:12px;color:var(--muted);font-weight:600;">Active Frames</div><div id="kpiFrames" class="adm-kpi-val">0</div></div>
+              </div>
+              <div class="card">
+                <h3 class="font-display" style="margin:0 0 8px;">ทางลัดจัดการบูธ</h3>
+                <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">สร้างหรือแก้ไขกรอบรูป ตั้งค่าหน้าแรก และซิงก์เข้า Google Sheets &amp; Drive ได้ทันทีจากที่นี่</p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <button class="btn-primary" style="min-height:42px;padding:8px 18px;font-size:13px;" onclick="switchAdminTab('frames')">จัดการกรอบรูป (Frame Manager)</button>
+                  <button class="btn-secondary" style="min-height:42px;padding:8px 18px;font-size:13px;" onclick="switchAdminTab('settings')">ตั้งค่าหน้าแรก &amp; GAS Sync</button>
+                  <button class="btn-secondary" style="min-height:42px;padding:8px 18px;font-size:13px;" onclick="showView('welcome')">เปิดหน้าตู้ถ่ายรูป</button>
+                </div>
+              </div>
             </div>
-            <div>
-              <label class="field-label">Event Name</label>
-              <input id="admEventName" />
-            </div>
-            <div>
-              <label class="field-label">Welcome Headline</label>
-              <input id="admHeadline" />
-            </div>
-            <div>
-              <label class="field-label">Start Button Label</label>
-              <input id="admCtaLabel" />
-            </div>
-            <div style="grid-column:1 / -1;">
-              <label class="field-label">Optional Subtitle (เว้นว่างไว้ได้)</label>
-              <input id="admSubtitle" />
-            </div>
-            <div style="grid-column:1 / -1;">
-              <label class="field-label">Google Drive Target Folder ID / URL (โฟลเดอร์เก็บรูปทดสอบ)</label>
-              <input id="admDriveFolderId" placeholder="1803j-lPX2WNhkXJaPRbU5JUhRK8z74cj" />
-            </div>
-            <div style="grid-column:1 / -1;">
-              <label class="field-label">ลิงก์เว็บหลักสำหรับเปิดกล้องสด (Main Web App URL)</label>
-              <input id="admMainBoothUrl" placeholder="https://ais-pre-gbi7sb5pg7o34uqewjkwvs-375593623190.asia-east1.run.app" />
-            </div>
-            <div style="grid-column:1 / -1;">
-              <label class="field-label">GAS Web App URL สำหรับซิงก์เข้า Google Sheets &amp; Drive (ไม่บังคับ)</label>
-              <input id="admGasWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-            </div>
-            <div style="grid-column:1 / -1;">
-              <label class="field-label">GAS API Secret (ถ้าตั้งค่าไว้ใน Apps Script)</label>
-              <input id="admGasApiSecret" type="password" placeholder="เว้นว่างได้หากไม่ได้ตั้งค่า" />
-            </div>
-            <div>
-              <label class="field-label">Upload Brand Logo</label>
-              <input type="file" accept="image/*" onchange="uploadAsset('logo_url', this.files[0])" />
-            </div>
-          </div>
-          <div style="margin-top:16px;text-align:right;">
-            <button class="btn-primary" style="min-height:42px;padding:10px 22px;font-size:14px;" onclick="saveWelcomeSettings()">Save Welcome Changes</button>
-          </div>
-        </div>
 
-        <!-- Canva Frame Manager -->
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-            <h3 class="font-display" style="margin:0;">Upload Canva Transparent PNG Frame</h3>
-            <button class="btn-secondary" onclick="createStarterFramesInGas()">+ Create Starter Frames</button>
-          </div>
-          <div style="padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);margin-bottom:14px;">
-            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">สร้างกรอบเลย์เอาต์สำเร็จรูปได้ทันที (Starter 3 แบบเดิมยังคงอยู่ครบ)</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <select id="gasQuickTheme" style="width:auto;min-height:36px;padding:6px 10px;font-size:12px;">
-                <option value="white">ขาว-แดง (Studio)</option>
-                <option value="noir">ดำ (Noir)</option>
-              </select>
-              <select id="gasQuickFilter" style="width:auto;min-height:36px;padding:6px 10px;font-size:12px;">
-                <option value="none">สีปกติ</option>
-                <option value="vintage_bw_90s">ขาวดำฟิล์มยุค 90s</option>
-              </select>
-              <button class="btn-secondary" style="min-height:36px;padding:6px 12px;font-size:12px;" onclick="createQuickGasPreset('3x1')">+ 3×1 (Story)</button>
-              <button class="btn-secondary" style="min-height:36px;padding:6px 12px;font-size:12px;" onclick="createQuickGasPreset('2x1')">+ 2×1 (Story)</button>
-              <button class="btn-secondary" style="min-height:36px;padding:6px 12px;font-size:12px;" onclick="createQuickGasPreset('1x2')">+ 1×2 (2 รูปนอน)</button>
-              <button class="btn-secondary" style="min-height:36px;padding:6px 12px;font-size:12px;" onclick="createQuickGasPreset('2x2')">+ 2×2 (3:4)</button>
-              <button class="btn-secondary" style="min-height:36px;padding:6px 12px;font-size:12px;" onclick="createQuickGasPreset('1x1')">+ 1×1 (1 รูปเดี่ยว)</button>
-              <button class="btn-secondary" style="min-height:36px;padding:6px 12px;font-size:12px;" onclick="createQuickGasPreset('4x1')">+ 4×1 (4 รูปตั้ง)</button>
+            <!-- TAB: FRAME MANAGER -->
+            <div id="admPane-frames">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                <div>
+                  <h2 class="font-display" style="margin:0;font-size:24px;">Frame Manager</h2>
+                  <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">ตกแต่งกรอบ เปลี่ยนฟิลเตอร์ เปิด/ปิด และแก้ไขเลย์เอาต์ช่องภาพได้ทันที</p>
+                </div>
+                <button class="adm-btn-sm adm-btn-outline" onclick="createStarterFramesInGas()">+ เพิ่มกรอบ Starter (ถ้ายังไม่มี)</button>
+              </div>
+
+              <!-- Quick Layout Preset Card -->
+              <div class="card" style="margin-bottom:20px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+                  <div>
+                    <h3 class="font-display" style="margin:0;font-size:17px;">กดสร้างกรอบเลย์เอาต์เริ่มต้นได้ทันที (3×1, 2×1, 2×2 ฯลฯ)</h3>
+                    <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">คลิกเลือกจำนวนช่องภาพเพื่อสร้างกรอบใหม่ลงในบูธทันที โดยกรอบ Starter เดิมทั้ง 3 แบบยังคงอยู่ครบ</p>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                    <div class="adm-theme-pill">
+                      <button type="button" id="admThemeWhiteBtn" class="adm-theme-btn active" onclick="setAdminQuickTheme('white')">ขาว-แดง (Studio)</button>
+                      <button type="button" id="admThemeNoirBtn" class="adm-theme-btn" onclick="setAdminQuickTheme('noir')">ดำ (Noir)</button>
+                    </div>
+                    <input type="hidden" id="gasQuickTheme" value="white" />
+                    <select id="gasQuickFilter" style="width:auto;min-height:38px;padding:6px 12px;font-size:12px;border-radius:10px;">
+                      <option value="none">Filter: ปกติ (Normal)</option>
+                      <option value="vintage_bw_90s">Filter: ขาวดำฟิล์มยุค 90s</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="admQuickPresetGrid" class="adm-preset-grid"></div>
+              </div>
+
+              <!-- Upload Canva Transparent PNG -->
+              <div class="card" style="margin-bottom:20px;">
+                <h3 class="font-display" style="margin:0 0 12px;font-size:16px;">อัปโหลดกรอบ Canva (PNG พื้นใส)</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+                  <div>
+                    <label class="field-label">ชื่อกรอบ</label>
+                    <input id="newFrameName" placeholder="เช่น งานปัจฉิม 2026" />
+                  </div>
+                  <div>
+                    <label class="field-label">หมวดหมู่</label>
+                    <input id="newFrameCat" placeholder="Event / Multi-Shot" value="Event" />
+                  </div>
+                  <div>
+                    <label class="field-label">เลย์เอาต์ช่องภาพ</label>
+                    <select id="newFramePreset">
+                      <option value="3x1">3×1 Story (1080×1920)</option>
+                      <option value="2x1">2×1 Story (1080×1920)</option>
+                      <option value="1x2">1×2 Duo (2 รูปแนวนอนคู่)</option>
+                      <option value="2x2">2×2 Grid 3:4 (1200×1600)</option>
+                      <option value="1x1">1×1 Single (1 รูปเดี่ยว)</option>
+                      <option value="4x1">4×1 Strip (4 รูปแถวตั้ง)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">ฟิลเตอร์ภาพ</label>
+                    <select id="newFrameFilter">
+                      <option value="none">ปกติ (Normal)</option>
+                      <option value="vintage_bw_90s">ขาวดำฟิล์มยุค 90s</option>
+                    </select>
+                  </div>
+                  <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;">
+                    <div style="flex:1;min-width:220px;">
+                      <label class="field-label">ไฟล์ PNG พื้นใส</label>
+                      <input id="newFramePng" type="file" accept="image/png" />
+                    </div>
+                    <button class="btn-primary" style="min-height:42px;padding:10px 20px;font-size:13px;" onclick="uploadCanvaFrame()">บันทึกกรอบใหม่</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Frame Gallery -->
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <h3 class="font-display" style="margin:0;font-size:17px;">กรอบทั้งหมดในบูธ (<span id="admFrameCount">0</span>)</h3>
+              </div>
+              <div id="admFrameGrid" class="adm-frame-grid"></div>
             </div>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
-            <input id="newFrameName" placeholder="Frame Name" />
-            <input id="newFrameCat" placeholder="Category (e.g. Portrait)" value="Event" />
-            <select id="newFramePreset">
-              <option value="3x1">3×1 Story (1080×1920)</option>
-              <option value="2x1">2×1 Story (1080×1920)</option>
-              <option value="1x2">1×2 Duo (2 รูปแนวนอนคู่)</option>
-              <option value="2x2">2×2 Grid 3:4 (1200×1600)</option>
-              <option value="1x1">1×1 Single (1 รูปเดี่ยว)</option>
-              <option value="4x1">4×1 Strip (4 รูปแนวตั้ง)</option>
-            </select>
-            <select id="newFrameFilter">
-              <option value="none">โทนสีปกติ</option>
-              <option value="vintage_bw_90s">ขาวดำฟิล์มยุค 90s</option>
-            </select>
-            <input id="newFramePng" type="file" accept="image/png" />
-          </div>
-          <div style="margin-top:14px;">
-            <button class="btn-primary" style="min-height:42px;padding:10px 20px;font-size:13px;" onclick="uploadCanvaFrame()">Save Frame to Drive &amp; Sheets</button>
+
+            <!-- TAB: SESSION MANAGER -->
+            <div id="admPane-sessions" class="hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                <div>
+                  <h2 class="font-display" style="margin:0;font-size:24px;">Session Manager</h2>
+                  <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">รายการรอบถ่ายทั้งหมดในเซสชันนี้ พร้อมกดเปิดหน้า AirDrop ได้ทันที</p>
+                </div>
+                <button class="adm-btn-sm adm-btn-outline" onclick="renderAdminSessions()">รีเฟรช</button>
+              </div>
+              <div id="admSessionsList" class="card"></div>
+            </div>
+
+            <!-- TAB: FILE MANAGER -->
+            <div id="admPane-files" class="hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                <div>
+                  <h2 class="font-display" style="margin:0;font-size:24px;">File Manager</h2>
+                  <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">รูปภาพและคลิปทั้งหมดที่สร้างในเครื่องนี้</p>
+                </div>
+                <button class="adm-btn-sm adm-btn-outline" onclick="renderAdminFiles()">รีเฟรช</button>
+              </div>
+              <div id="admFilesGrid" class="adm-frame-grid"></div>
+            </div>
+
+            <!-- TAB: SETTINGS -->
+            <div id="admPane-settings" class="hidden">
+              <h2 class="font-display" style="margin:0 0 16px;font-size:24px;">Settings</h2>
+              <div class="card" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div>
+                  <strong style="color:var(--accent);">Google Sheets &amp; Drive Connection</strong>
+                  <div id="admConnStatus" style="font-size:13px;color:var(--muted);margin-top:4px;">ยังไม่ได้เชื่อม GAS Web App URL (ทำงานแบบบันทึกในเบราว์เซอร์)</div>
+                </div>
+                <button class="btn-primary" style="min-height:42px;padding:10px 18px;font-size:13px;" onclick="initGasSheets()">Initialize / Verify Sheets &amp; Drive</button>
+              </div>
+              <div class="card">
+                <h3 class="font-display" style="margin:0 0 14px;">Welcome Screen &amp; Connection Settings</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+                  <div>
+                    <label class="field-label">Booth Name</label>
+                    <input id="admBoothName" />
+                  </div>
+                  <div>
+                    <label class="field-label">Event Name</label>
+                    <input id="admEventName" />
+                  </div>
+                  <div>
+                    <label class="field-label">Welcome Headline</label>
+                    <input id="admHeadline" />
+                  </div>
+                  <div>
+                    <label class="field-label">Start Button Label</label>
+                    <input id="admCtaLabel" />
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label class="field-label">Optional Subtitle (เว้นว่างไว้ได้)</label>
+                    <input id="admSubtitle" />
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label class="field-label">Google Drive Target Folder ID / URL</label>
+                    <input id="admDriveFolderId" placeholder="1803j-lPX2WNhkXJaPRbU5JUhRK8z74cj" />
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label class="field-label">ลิงก์เว็บหลักสำหรับเปิดกล้องสด (Main Web App URL)</label>
+                    <input id="admMainBoothUrl" placeholder="https://ais-pre-gbi7sb5pg7o34uqewjkwvs-375593623190.asia-east1.run.app" />
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label class="field-label">GAS Web App URL สำหรับซิงก์เข้า Google Sheets &amp; Drive (ไม่บังคับ)</label>
+                    <input id="admGasWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label class="field-label">GAS API Secret (ถ้าตั้งค่าไว้ใน Apps Script)</label>
+                    <input id="admGasApiSecret" type="password" placeholder="เว้นว่างได้หากไม่ได้ตั้งค่า" />
+                  </div>
+                  <div>
+                    <label class="field-label">Upload Brand Logo</label>
+                    <input type="file" accept="image/*" onchange="uploadAsset('logo_url', this.files[0])" />
+                  </div>
+                  <div>
+                    <label class="field-label">Upload Welcome Background</label>
+                    <input type="file" accept="image/*" onchange="uploadAsset('welcome_bg_url', this.files[0])" />
+                  </div>
+                </div>
+                <div style="margin-top:16px;text-align:right;">
+                  <button class="btn-primary" style="min-height:42px;padding:10px 22px;font-size:14px;" onclick="saveWelcomeSettings()">Save Settings</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: SYSTEM LOGS -->
+            <div id="admPane-logs" class="hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                <h2 class="font-display" style="margin:0;font-size:24px;">System Logs</h2>
+                <button class="adm-btn-sm adm-btn-outline" onclick="clearAdminLogs()">ล้าง Log</button>
+              </div>
+              <div id="admLogsList" class="card" style="padding:0;overflow:hidden;"></div>
+            </div>
+
+            <!-- TAB: GAS & BRIDGE SETUP -->
+            <div id="admPane-gas" class="hidden">
+              <h2 class="font-display" style="margin:0 0 16px;font-size:24px;">GAS &amp; Bridge Setup</h2>
+              <div class="card" style="margin-bottom:16px;">
+                <h3 class="font-display" style="margin:0 0 8px;">สถานะการทำงานบน GitHub Pages</h3>
+                <p style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6;">
+                  หน้านี้ทำงานบน HTTPS โดยตรง ไม่ติดกรอบ iframe ของ Apps Script ทำให้เปิดกล้องสด สลับกล้องมือถือ กรอบกันตกขอบ และฟิลเตอร์ใช้งานได้ทันที พร้อมเก็บการตั้งค่าและกรอบรูปไว้ในเบราว์เซอร์นี้อย่างถาวร
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <button class="btn-primary" style="min-height:40px;padding:8px 18px;font-size:13px;" onclick="switchAdminTab('settings')">ไปหน้าเชื่อมต่อ GAS Web App URL</button>
+                  <a class="btn-secondary" style="min-height:40px;padding:8px 18px;font-size:13px;" href="https://ais-pre-gbi7sb5pg7o34uqewjkwvs-375593623190.asia-east1.run.app" target="_blank" rel="noopener noreferrer">เปิดเว็บหลัก (MP4 Server)</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- FRAME LAYOUT EDITOR MODAL -->
+      <div id="admLayoutModal" class="adm-modal-backdrop hidden" onclick="if(event.target===this) closeFrameLayoutEditor();">
+        <div class="adm-modal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+            <div>
+              <h3 class="font-display" style="margin:0;font-size:20px;">Edit Layout &amp; Decorate Frame</h3>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">ปรับขนาดช่องภาพ ฟิลเตอร์ สีขอบ หรืออัปโหลดไฟล์ PNG พื้นใสใหม่ได้เลย</p>
+            </div>
+            <button class="adm-btn-sm adm-btn-outline" onclick="closeFrameLayoutEditor()">ปิด</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;align-items:start;">
+            <!-- Live Preview -->
+            <div>
+              <div style="background:#f4f4f5;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;justify-content:center;align-items:center;min-height:360px;">
+                <div id="edPreviewStage" style="position:relative;width:100%;max-width:300px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,0.14);border-radius:6px;overflow:hidden;">
+                  <div id="edPreviewSlots" style="position:absolute;inset:0;z-index:2;"></div>
+                  <img id="edPreviewImg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3;pointer-events:none;" />
+                </div>
+              </div>
+              <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+                <div style="display:flex;gap:8px;align-items:center;font-size:12px;">
+                  <label>สีพื้น <input id="edBgColor" type="color" value="#18181B" style="width:36px;height:30px;padding:2px;border-radius:6px;" /></label>
+                  <label>สีขอบ <input id="edBorderColor" type="color" value="#F4F4F5" style="width:36px;height:30px;padding:2px;border-radius:6px;" /></label>
+                </div>
+                <button class="adm-btn-sm adm-btn-outline" onclick="regenerateEditorFramePng()">รีเฟรชลายกรอบตามสี</button>
+              </div>
+              <div style="margin-top:10px;">
+                <label class="field-label">หรืออัปโหลด PNG พื้นใสใหม่ทับ (ไม่บังคับ)</label>
+                <input id="edPngFile" type="file" accept="image/png" onchange="replaceEditorFramePng(this.files[0])" />
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div style="grid-column:1 / -1;">
+                  <label class="field-label">Frame Name</label>
+                  <input id="edFrameName" />
+                </div>
+                <div>
+                  <label class="field-label">Category</label>
+                  <input id="edFrameCat" />
+                </div>
+                <div>
+                  <label class="field-label">Filter</label>
+                  <select id="edFrameFilter">
+                    <option value="none">ปกติ (Normal)</option>
+                    <option value="vintage_bw_90s">ขาวดำฟิล์มยุค 90s</option>
+                  </select>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
+                    <input id="edFrameActive" type="checkbox" style="width:16px;height:16px;min-height:16px;" />
+                    <span>Active (แสดงในหน้าเลือกกรอบ Kiosk)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">
+                <strong style="font-size:13px;">ตำแหน่งช่องภาพ (Slots %)</strong>
+                <button class="adm-btn-sm adm-btn-outline" onclick="addEditorSlot()">+ เพิ่มช่อง</button>
+              </div>
+              <div id="edSlotsList" style="display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;padding-right:4px;"></div>
+
+              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+                <button class="adm-btn-sm adm-btn-outline" style="min-height:42px;padding:8px 18px;" onclick="closeFrameLayoutEditor()">ยกเลิก</button>
+                <button class="btn-primary" style="min-height:42px;padding:8px 22px;font-size:14px;" onclick="saveFrameLayoutEditor()">Save Layout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -817,6 +1082,58 @@
             gpSaveFrames(frames);
             gpPostToGasIfConfigured('saveFrame', arg);
             resolve(newFrame);
+            return;
+          }
+          if (fn === 'getAllFramesLocal') {
+            resolve(frames);
+            return;
+          }
+          if (fn === 'toggleFrameActive') {
+            var fid = arg && arg.frame_id;
+            frames = frames.map(function (f) {
+              return f.frame_id === fid ? Object.assign({}, f, { is_active: Boolean(arg.is_active) }) : f;
+            });
+            gpSaveFrames(frames);
+            gpPostToGasIfConfigured('toggleFrame', arg);
+            resolve({ ok: true, frames: frames });
+            return;
+          }
+          if (fn === 'updateFrameRecord') {
+            var ufid = arg && arg.frame_id;
+            frames = frames.map(function (f) {
+              if (f.frame_id !== ufid) return f;
+              return Object.assign({}, f, {
+                frame_name: arg.frame_name !== undefined ? arg.frame_name : f.frame_name,
+                category: arg.category !== undefined ? arg.category : f.category,
+                width: arg.width !== undefined ? arg.width : f.width,
+                height: arg.height !== undefined ? arg.height : f.height,
+                frame_layout: arg.frame_layout !== undefined ? arg.frame_layout : f.frame_layout,
+                photo_filter: arg.photo_filter === 'vintage_bw_90s' ? 'vintage_bw_90s' : (arg.photo_filter === 'none' ? 'none' : f.photo_filter),
+                preview_url: arg.pngBase64 || arg.preview_url || f.preview_url,
+                is_active: arg.is_active !== undefined ? Boolean(arg.is_active) : f.is_active,
+              });
+            });
+            gpSaveFrames(frames);
+            gpPostToGasIfConfigured('saveFrame', arg);
+            resolve({ ok: true, frames: frames });
+            return;
+          }
+          if (fn === 'deleteFrameRecord') {
+            var dfid = arg && arg.frame_id;
+            frames = frames.filter(function (f) { return f.frame_id !== dfid; });
+            gpSaveFrames(frames);
+            gpPostToGasIfConfigured('deleteFrame', arg);
+            resolve({ ok: true, frames: frames });
+            return;
+          }
+          if (fn === 'deleteMediaRecord') {
+            var dmid = arg && arg.media_id;
+            Object.keys(GP_MEM.mediaBySession).forEach(function (sidKey) {
+              GP_MEM.mediaBySession[sidKey] = (GP_MEM.mediaBySession[sidKey] || []).filter(function (m) { return String(m.media_id) !== String(dmid); });
+            });
+            if (dmid && GP_MEM.blobsByMediaId[dmid]) delete GP_MEM.blobsByMediaId[dmid];
+            gpPostToGasIfConfigured('deleteMedia', arg);
+            resolve({ ok: true });
             return;
           }
           resolve({});
@@ -1704,6 +2021,7 @@
             });
           }
           var allCandidates = [
+            { mime: 'video/mp4;codecs=avc1.42E01F', clean: 'video/mp4', ext: 'mp4' },
             { mime: 'video/mp4;codecs=avc1.42E028', clean: 'video/mp4', ext: 'mp4' },
             { mime: 'video/mp4;codecs=avc1.640028', clean: 'video/mp4', ext: 'mp4' },
             { mime: 'video/mp4', clean: 'video/mp4', ext: 'mp4' },
@@ -2112,18 +2430,21 @@
         var countEl = document.getElementById('stationSelCount');
         if (countEl) countEl.textContent = selected.length + ' / ' + validAll.length + ' ไฟล์';
         var shareBtn = document.getElementById('stationShareSelBtn');
+        var isMixed = photos.length > 0 && videos.length > 0;
         if (shareBtn) {
-          shareBtn.textContent = 'AirDrop เข้า Photos (' + selected.length + '/' + validAll.length + ')';
+          shareBtn.textContent = isMixed ? ('ส่งรวม (' + selected.length + ')') : ('AirDrop เข้า Photos (' + selected.length + '/' + validAll.length + ')');
           shareBtn.disabled = selected.length === 0;
+          shareBtn.className = isMixed ? 'btn-secondary' : 'btn-primary';
         }
         var photosBtn = document.getElementById('stationSharePhotosBtn');
         if (photosBtn) {
-          photosBtn.textContent = 'เฉพาะรูปภาพ (' + photos.length + ')';
-          photosBtn.classList.toggle('hidden', !(photos.length > 0 && videos.length > 0));
+          photosBtn.textContent = 'AirDrop รูปเข้า Photos (' + photos.length + ')';
+          photosBtn.classList.toggle('hidden', !isMixed);
         }
         var videosBtn = document.getElementById('stationShareVideosBtn');
         if (videosBtn) {
-          videosBtn.classList.toggle('hidden', !(photos.length > 0 && videos.length > 0));
+          videosBtn.textContent = 'AirDrop คลิป ' + (videos.some(isGasWebmMedia) ? 'WebM' : 'MP4');
+          videosBtn.classList.toggle('hidden', !isMixed);
         }
         var dlBtn = document.getElementById('stationDlSelBtn');
         if (dlBtn) {
@@ -2136,21 +2457,63 @@
         });
       }
 
+      function isGasWebmMedia(m) {
+        return Boolean((m && m.mime_type && m.mime_type.indexOf('webm') !== -1) || /.webm$/i.test((m && m.file_name) || ''));
+      }
+
+      function safeAsciiFileName(name, mime) {
+        var raw = String(name || 'booth_file').trim();
+        var ext = mime === 'video/mp4' ? '.mp4' : mime === 'video/quicktime' ? '.mov' : mime === 'video/webm' ? '.webm' : mime === 'image/png' ? '.png' : mime === 'image/gif' ? '.gif' : '.jpg';
+        var base = raw.replace(/.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'booth_media';
+        return base.toLowerCase() + ext;
+      }
+
+      function buildShareFilesFromItems(items) {
+        return (items || []).map(function (it) {
+          var bin = atob(it.base64);
+          var arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          var mime = normalizeGasMimeType(it.file_name, it.mime_type);
+          var fname = safeAsciiFileName(it.file_name, mime);
+          return new File([arr], fname, { type: mime, lastModified: Date.now() });
+        }).filter(function (f) { return f.size > (f.type.indexOf('video/') === 0 ? 1024 : 0); });
+      }
+
+      function triggerNativeShareFiles(files) {
+        if (!files || !files.length) return;
+        if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: files })) {
+          // Pass ONLY { files } so iOS/iPadOS routes straight to Photos instead of Files
+          return navigator.share({ files: files }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            var msgEl = document.getElementById('shareNoticeText');
+            if (msgEl) { msgEl.textContent = 'ไม่สามารถเปิดหน้าต่าง AirDrop ได้ — แนะนำเปิดบน Safari (iPad/Mac/iPhone) หรือกดดาวน์โหลด/แตะค้างที่รูปเพื่อบันทึกลง Photos'; msgEl.classList.remove('hidden'); }
+          });
+        }
+        var msgEl2 = document.getElementById('shareNoticeText');
+        if (msgEl2) {
+          msgEl2.textContent = 'เบราว์เซอร์นี้ไม่รองรับส่งไฟล์เข้า Photos โดยตรง — แนะนำเปิดลิงก์นี้บน Safari (iPhone/iPad/Mac) หรือแตะค้างที่รูปเพื่อเลือก Add to Photos';
+          msgEl2.classList.remove('hidden');
+        }
+      }
+
       function shareGasItems(sessionId, mediaIds) {
         if (!mediaIds || !mediaIds.length) return;
-        gasRun('getSessionMediaDataUrls', { sessionId: sessionId, mediaIds: mediaIds }).then(function (items) {
-          var files = (items || []).map(function (it) {
-            var bin = atob(it.base64);
-            var arr = new Uint8Array(bin.length);
-            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-            var mime = normalizeGasMimeType(it.file_name, it.mime_type);
-            return new File([arr], it.file_name, { type: mime });
-          }).filter(function (f) { return f.size > (f.type.indexOf('video/') === 0 ? 1024 : 0); });
-          if (!files.length) return;
-          if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: files })) {
-            // Pass ONLY { files } so iOS/iPadOS routes straight to Photos instead of Files
-            return navigator.share({ files: files });
+        var msgEl = document.getElementById('shareNoticeText');
+        if (msgEl) msgEl.classList.add('hidden');
+        // In standalone GitHub Pages mode, build File objects synchronously to preserve Safari user gesture
+        if (typeof GP_MEM !== 'undefined' && GP_MEM && GP_MEM.blobsByMediaId) {
+          var syncItems = mediaIds.map(function (id) { return GP_MEM.blobsByMediaId[String(id)]; }).filter(Boolean);
+          if (syncItems.length > 0) {
+            var syncFiles = buildShareFilesFromItems(syncItems);
+            if (syncFiles.length > 0) {
+              triggerNativeShareFiles(syncFiles);
+              return;
+            }
           }
+        }
+        gasRun('getSessionMediaDataUrls', { sessionId: sessionId, mediaIds: mediaIds }).then(function (items) {
+          var files = buildShareFilesFromItems(items);
+          triggerNativeShareFiles(files);
         }).catch(function () {});
       }
 
@@ -2183,20 +2546,26 @@
           return oa !== ob ? oa - ob : String(a.file_name).localeCompare(String(b.file_name));
         });
         var hasBroken = mediaList.some(isGasBrokenMedia);
+        var hasWebm = mediaList.some(function (m) { return !isGasBrokenMedia(m) && isGasWebmMedia(m); });
         state.activeShareSessionId = s.session_id;
         window.__stationActiveMedia = mediaList;
         window.__stationSelectedIds = {};
         mediaList.forEach(function (m) {
           if (!isGasBrokenMedia(m)) window.__stationSelectedIds[String(m.media_id)] = true;
         });
+        var photoCount = mediaList.filter(function (m) { return !isGasBrokenMedia(m) && !isGasVideoMedia(m); }).length;
+        var videoCount = mediaList.filter(function (m) { return !isGasBrokenMedia(m) && isGasVideoMedia(m); }).length;
         pane.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
           '<div><strong class="font-mono">' + s.session_id + '</strong><div style="font-size:12px;color:var(--muted);">' + (frameName || s.selected_frame_name || '') + '</div></div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button id="stationShareSelBtn" class="btn-primary" style="min-height:42px;padding:8px 16px;font-size:13px;" onclick="shareSelectedStationFiles(\'' + s.session_id + '\')">AirDrop เข้า Photos</button>' +
-            '<button id="stationSharePhotosBtn" class="btn-secondary hidden" style="min-height:42px;padding:8px 12px;font-size:12px;color:var(--accent);border-color:var(--accent);" onclick="shareSelectedStationFiles(\'' + s.session_id + '\', \'photos\')">เฉพาะรูปภาพ</button>' +
-            '<button id="stationShareVideosBtn" class="btn-secondary hidden" style="min-height:42px;padding:8px 12px;font-size:12px;color:var(--accent);border-color:var(--accent);" onclick="shareSelectedStationFiles(\'' + s.session_id + '\', \'videos\')">เฉพาะคลิป MP4</button>' +
+            '<button id="stationSharePhotosBtn" class="btn-primary' + (photoCount > 0 && videoCount > 0 ? '' : ' hidden') + '" style="min-height:42px;padding:8px 16px;font-size:13px;" onclick="shareSelectedStationFiles(\'' + s.session_id + '\', \'photos\')">AirDrop รูปเข้า Photos</button>' +
+            '<button id="stationShareVideosBtn" class="btn-secondary' + (photoCount > 0 && videoCount > 0 ? '' : ' hidden') + '" style="min-height:42px;padding:8px 14px;font-size:13px;color:var(--accent);border-color:var(--accent);" onclick="shareSelectedStationFiles(\'' + s.session_id + '\', \'videos\')">AirDrop คลิป MP4</button>' +
+            '<button id="stationShareSelBtn" class="' + (photoCount > 0 && videoCount > 0 ? 'btn-secondary' : 'btn-primary') + '" style="min-height:42px;padding:8px 16px;font-size:13px;" onclick="shareSelectedStationFiles(\'' + s.session_id + '\')">AirDrop เข้า Photos</button>' +
             '<button id="stationDlSelBtn" class="btn-secondary" style="min-height:42px;padding:8px 14px;font-size:13px;" onclick="batchDownloadSelectedStation()">Download ที่เลือก</button>' +
           '</div></div>' +
+          '<div style="padding:10px 12px;margin-bottom:12px;border-radius:12px;background:#f4f4f5;border:1px solid #e4e4e7;color:#3f3f46;font-size:12px;line-height:1.5;"><strong>เพื่อให้ลงแอป Photos (ไม่ใช่ Files):</strong> ให้กดส่ง <strong>รูปภาพ</strong> กับ <strong>คลิป MP4</strong> แยกกัน (Apple AirDrop มักส่งไฟล์รวมหลายประเภทเข้า Files แทน) และแนะนำเปิดกด AirDrop จาก <strong>Safari</strong></div>' +
+          '<div id="shareNoticeText" class="hidden" style="padding:10px 12px;margin-bottom:12px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;"></div>' +
+          (hasWebm ? '<div style="padding:10px 12px;margin-bottom:12px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;"><strong>หมายเหตุคลิป WebM:</strong> เบราว์เซอร์นี้อัดได้เฉพาะไฟล์ <strong>.webm</strong> ซึ่ง iPhone/iPad จะส่งเข้าแอป Files (เข้า Photos ไม่ได้) — หากต้องการคลิป MP4 แท้ที่เข้า Photos ได้ทันที แนะนำถ่ายจาก <strong>Safari บน Mac/iPad</strong> หรือเปิดผ่านเว็บหลัก Cloud Run ครับ</div>' : '') +
           (hasBroken ? '<div style="padding:10px 12px;margin-bottom:12px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;">พบคลิปเดิมขนาด 0 B — ระบบจะข้ามไฟล์เสียอัตโนมัติ แนะนำถ่ายรอบใหม่เพื่อให้ได้คลิป MP4</div>' : '') +
           '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;margin-bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:12px;">' +
             '<span>เลือกอยู่ <strong id="stationSelCount" style="color:var(--accent);"></strong></span>' +
@@ -2208,12 +2577,13 @@
             var broken = isGasBrokenMedia(m);
             var checked = !broken && Boolean((window.__stationSelectedIds || {})[String(m.media_id)]);
             var isVid = isGasVideoMedia(m);
+            var isWebm = isGasWebmMedia(m);
             var mediaEl = broken
               ? '<div style="width:100%;height:180px;border-radius:10px;border:1px dashed #fcd34d;background:#fffbeb;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:12px;color:#92400e;font-weight:600;">ไฟล์เดิมเสีย 0 B<br/>กรุณาถ่ายรอบใหม่</div>'
               : (isVid
                 ? '<video src="' + m.drive_download_url + '" autoplay loop muted playsinline controls preload="metadata" style="width:100%;height:180px;object-fit:contain;border-radius:10px;background:#000;"></video>'
                 : '<img referrerpolicy="no-referrer" src="' + m.drive_view_url + '" style="width:100%;height:180px;object-fit:contain;border-radius:10px;" />');
-            var typeLabel = isVid ? '15s Loop Video' : (m.media_type === 'original' ? 'Original Raw' : m.media_type);
+            var typeLabel = isVid ? (isWebm ? '15s Loop Video (WebM)' : '15s Loop Video (MP4)') : (m.media_type === 'original' ? 'Original Raw' : m.media_type);
             return '<div style="background:#fff;border:1px solid ' + (broken ? '#fcd34d' : 'var(--border)') + ';border-radius:14px;padding:10px;' + (broken ? 'opacity:.75;' : '') + '">' +
               '<label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:' + (broken ? '#92400e' : 'var(--accent)') + ';margin-bottom:8px;cursor:' + (broken ? 'default' : 'pointer') + ';">' +
                 '<input id="stCb_' + m.media_id + '" type="checkbox" style="width:16px;height:16px;min-height:16px;" ' + (broken ? 'disabled ' : '') + (checked ? 'checked' : '') + ' onchange="toggleStationMediaSelection(\'' + m.media_id + '\')" />' +
@@ -2224,8 +2594,8 @@
               (broken
                 ? '<div style="margin-top:6px;text-align:center;font-size:12px;color:#9ca3af;padding:8px;">ใช้ไม่ได้</div>'
                 : '<div style="display:flex;gap:6px;margin-top:6px;">' +
-                    '<button class="btn-primary" style="flex:1;min-height:38px;padding:6px 10px;font-size:12px;" onclick="shareGasItems(\'' + s.session_id + '\', [\'' + m.media_id + '\'])">AirDrop</button>' +
-                    '<a class="btn-secondary" style="min-height:38px;padding:6px 10px;font-size:12px;" href="' + m.drive_download_url + '" target="_blank" download="' + m.file_name + '">โหลด</a>' +
+                    '<button class="btn-primary" style="flex:1;min-height:38px;padding:6px 10px;font-size:12px;" onclick="shareGasItems(\'' + s.session_id + '\', [\'' + m.media_id + '\'])">เข้า Photos</button>' +
+                    '<a class="btn-secondary" style="min-height:38px;padding:6px 10px;font-size:12px;" href="' + m.drive_download_url + '"' + (/^(blob:|data:)/i.test(m.drive_download_url) ? '' : ' target="_blank"') + ' download="' + m.file_name + '">โหลด</a>' +
                   '</div>') +
             '</div>';
           }).join('') + '</div>';
@@ -2239,25 +2609,410 @@
         renderSessionSharePane('stationDetailPane', s, s.media || [], s.selected_frame_name || '');
       }
 
-      function openAdmin() {
-        showView('admin');
-        gasRun('getAdminDashboardPayload').then(function (d) {
-          state.settings = d.settings || state.settings;
-          document.getElementById('adminStatsText').textContent =
-            'Sessions: ' + d.stats.total_sessions + ' · Photos: ' + d.stats.total_photos + ' · GIFs: ' + d.stats.total_gifs + ' · Active Frames: ' + d.stats.active_frames;
-          document.getElementById('admBoothName').value = state.settings.booth_name || '';
-          document.getElementById('admEventName').value = state.settings.event_name || '';
-          document.getElementById('admHeadline').value = state.settings.welcome_headline || '';
-          document.getElementById('admCtaLabel').value = state.settings.welcome_cta_label || 'START';
-          document.getElementById('admSubtitle').value = state.settings.welcome_subtitle || '';
-          document.getElementById('admDriveFolderId').value = state.settings.drive_folder_id || '1803j-lPX2WNhkXJaPRbU5JUhRK8z74cj';
-          var mainUrlEl = document.getElementById('admMainBoothUrl');
-          if (mainUrlEl) mainUrlEl.value = state.settings.main_booth_url || 'https://ais-pre-gbi7sb5pg7o34uqewjkwvs-375593623190.asia-east1.run.app';
-          var gasUrlEl = document.getElementById('admGasWebAppUrl');
-          if (gasUrlEl) gasUrlEl.value = state.settings.gas_web_app_url || '';
-          var gasSecEl = document.getElementById('admGasApiSecret');
-          if (gasSecEl) gasSecEl.value = state.settings.gas_api_secret || '';
+      var ADMIN_LOGS = [];
+      var ADMIN_ACTIVE_TAB = 'frames';
+      var ADMIN_ALL_FRAMES = [];
+      var ED_STATE = null;
+
+      function refreshKioskFramesSilent() {
+        return gasRun('getStandaloneBootstrap', '').then(function (data) {
+          state.settings = data.settings || state.settings;
+          state.frames = data.frames || [];
+          applySettingsToWelcome();
+          renderFrames();
         });
+      }
+
+      function addAdminLog(action, detail) {
+        ADMIN_LOGS.unshift({ time: new Date().toLocaleTimeString(), action: action, detail: detail });
+        if (ADMIN_LOGS.length > 80) ADMIN_LOGS.length = 80;
+        if (ADMIN_ACTIVE_TAB === 'logs') renderAdminLogs();
+      }
+
+      function showAdmBanner(text, isErr) {
+        var el = document.getElementById('admBanner');
+        if (!el) return;
+        el.textContent = text;
+        el.style.background = isErr ? '#fef2f2' : '#ecfdf5';
+        el.style.borderColor = isErr ? '#fecaca' : '#a7f3d0';
+        el.style.color = isErr ? '#991b1b' : '#065f46';
+        el.classList.remove('hidden');
+        clearTimeout(window.__admBannerTimer);
+        window.__admBannerTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+      }
+
+      var GAS_LAYOUT_PRESETS = {
+        '3x1': { name: 'Studio 3-Shot Story (3×1)', shortTitle: '3×1', desc: '3 รูปแนวตั้ง (IG Story 9:16)', cat: 'Multi-Shot', w: 1080, h: 1920, slots: [{ id: 'slot-1', x: 8, y: 4, width: 84, height: 26, fit: 'cover' }, { id: 'slot-2', x: 8, y: 32, width: 84, height: 26, fit: 'cover' }, { id: 'slot-3', x: 8, y: 60, width: 84, height: 26, fit: 'cover' }] },
+        '2x1': { name: 'Studio 2-Shot Story (2×1)', shortTitle: '2×1', desc: '2 รูปแนวตั้ง (IG Story 9:16)', cat: 'Multi-Shot', w: 1080, h: 1920, slots: [{ id: 'slot-1', x: 8, y: 6, width: 84, height: 38, fit: 'cover' }, { id: 'slot-2', x: 8, y: 47, width: 84, height: 38, fit: 'cover' }] },
+        '1x2': { name: 'Gallery 2-Shot Duo (1×2)', shortTitle: '1×2', desc: '2 รูปแนวนอนคู่', cat: 'Multi-Shot', w: 1440, h: 960, slots: [{ id: 'slot-1', x: 5, y: 10, width: 43, height: 72, fit: 'cover' }, { id: 'slot-2', x: 52, y: 10, width: 43, height: 72, fit: 'cover' }] },
+        '2x2': { name: 'Studio 4-Shot Grid 3:4 (2×2)', shortTitle: '2×2', desc: '4 รูปตาราง 3:4 (2×2)', cat: 'Multi-Shot', w: 1200, h: 1600, slots: [{ id: 'slot-1', x: 6, y: 6, width: 42, height: 37, fit: 'cover' }, { id: 'slot-2', x: 52, y: 6, width: 42, height: 37, fit: 'cover' }, { id: 'slot-3', x: 6, y: 46, width: 42, height: 37, fit: 'cover' }, { id: 'slot-4', x: 52, y: 46, width: 42, height: 37, fit: 'cover' }] },
+        '1x1': { name: 'Studio 1-Shot Portrait (1×1)', shortTitle: '1×1', desc: '1 รูปเดี่ยว', cat: 'Portrait', w: 960, h: 1200, slots: [{ id: 'slot-1', x: 7, y: 7, width: 86, height: 76, fit: 'cover' }] },
+        '4x1': { name: 'Studio 4-Shot Strip (4×1)', shortTitle: '4×1', desc: '4 รูปแถวตั้ง', cat: 'Multi-Shot', w: 640, h: 1800, slots: [{ id: 'slot-1', x: 9, y: 4, width: 82, height: 19, fit: 'cover' }, { id: 'slot-2', x: 9, y: 26, width: 82, height: 19, fit: 'cover' }, { id: 'slot-3', x: 9, y: 48, width: 82, height: 19, fit: 'cover' }, { id: 'slot-4', x: 9, y: 70, width: 82, height: 19, fit: 'cover' }] }
+      };
+
+      function buildPresetMiniSvg(p, theme) {
+        var bg = theme === 'noir' ? '#18181B' : '#FFFFFF';
+        var stroke = theme === 'noir' ? '#F4F4F5' : '#7A1C2C';
+        var slotFill = theme === 'noir' ? '#3F3F46' : '#FDF2F4';
+        var aspect = p.w / p.h;
+        var svgH = aspect >= 1 ? 42 : 58;
+        var svgW = Math.round(svgH * aspect);
+        var rects = p.slots.map(function (sl) {
+          var rx = (sl.x / 100) * svgW;
+          var ry = (sl.y / 100) * svgH;
+          var rw = (sl.width / 100) * svgW;
+          var rh = (sl.height / 100) * svgH;
+          return '<rect x="' + rx.toFixed(1) + '" y="' + ry.toFixed(1) + '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" fill="' + slotFill + '" stroke="' + stroke + '" stroke-width="1" rx="1"/>';
+        }).join('');
+        return '<svg width="' + svgW + '" height="' + svgH + '" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="box-shadow:0 2px 6px rgba(0,0,0,0.12);border-radius:3px;"><rect width="' + svgW + '" height="' + svgH + '" fill="' + bg + '" stroke="#d4d4d8" stroke-width="1" rx="2"/>' + rects + '</svg>';
+      }
+
+      function setAdminQuickTheme(theme) {
+        var hidden = document.getElementById('gasQuickTheme');
+        if (hidden) hidden.value = theme;
+        var wb = document.getElementById('admThemeWhiteBtn');
+        var nb = document.getElementById('admThemeNoirBtn');
+        if (wb) wb.classList.toggle('active', theme !== 'noir');
+        if (nb) nb.classList.toggle('active', theme === 'noir');
+        renderAdminQuickPresets();
+      }
+
+      function renderAdminQuickPresets() {
+        var grid = document.getElementById('admQuickPresetGrid');
+        if (!grid) return;
+        var theme = document.getElementById('gasQuickTheme') ? document.getElementById('gasQuickTheme').value : 'white';
+        var keys = ['3x1', '2x1', '1x2', '2x2', '1x1', '4x1'];
+        grid.innerHTML = keys.map(function (k) {
+          var p = GAS_LAYOUT_PRESETS[k];
+          return '<button type="button" class="adm-preset-card" onclick="createQuickGasPreset(\'' + k + '\')">' +
+            '<div style="height:60px;display:flex;align-items:center;justify-content:center;">' + buildPresetMiniSvg(p, theme) + '</div>' +
+            '<div class="font-display" style="font-size:15px;font-weight:700;color:#09090b;">' + p.shortTitle + '</div>' +
+            '<div style="font-size:11px;color:var(--muted);line-height:1.35;">' + p.desc + '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      function switchAdminTab(tab) {
+        ADMIN_ACTIVE_TAB = tab || 'frames';
+        ['dashboard', 'frames', 'sessions', 'files', 'settings', 'logs', 'gas'].forEach(function (t) {
+          var pane = document.getElementById('admPane-' + t);
+          if (pane) pane.classList.toggle('hidden', t !== ADMIN_ACTIVE_TAB);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.adm-tab-btn'), function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-admtab') === ADMIN_ACTIVE_TAB);
+        });
+        if (ADMIN_ACTIVE_TAB === 'frames') { renderAdminQuickPresets(); renderAdminFrames(); }
+        if (ADMIN_ACTIVE_TAB === 'sessions') renderAdminSessions();
+        if (ADMIN_ACTIVE_TAB === 'files') renderAdminFiles();
+        if (ADMIN_ACTIVE_TAB === 'logs') renderAdminLogs();
+      }
+
+      function openAdmin(defaultTab) {
+        showView('admin');
+        var tabToOpen = (typeof defaultTab === 'string' && defaultTab) ? defaultTab : ADMIN_ACTIVE_TAB || 'frames';
+        Promise.all([
+          gasRun('getAdminDashboardPayload'),
+          gasRun('getAllFramesLocal'),
+        ]).then(function (results) {
+          var d = results[0] || {};
+          ADMIN_ALL_FRAMES = Array.isArray(results[1]) ? results[1] : (state.frames || []);
+          state.settings = d.settings || state.settings;
+          var st = d.stats || { total_sessions: 0, total_photos: 0, total_gifs: 0, active_frames: ADMIN_ALL_FRAMES.filter(function (f) { return f.is_active !== false; }).length };
+          var statsEl = document.getElementById('adminStatsText');
+          if (statsEl) statsEl.textContent = 'Sessions: ' + st.total_sessions + ' · Photos: ' + st.total_photos + ' · Loop Videos: ' + st.total_gifs + ' · Active Frames: ' + st.active_frames;
+          var ks = document.getElementById('kpiSessions'); if (ks) ks.textContent = String(st.total_sessions);
+          var kp = document.getElementById('kpiPhotos'); if (kp) kp.textContent = String(st.total_photos);
+          var kv = document.getElementById('kpiVideos'); if (kv) kv.textContent = String(st.total_gifs);
+          var kf = document.getElementById('kpiFrames'); if (kf) kf.textContent = String(st.active_frames);
+
+          var gasConnected = Boolean(state.settings.gas_web_app_url && String(state.settings.gas_web_app_url).trim());
+          var mb = document.getElementById('admModeBadge');
+          if (mb) {
+            mb.textContent = gasConnected ? 'GAS Sync Connected' : 'Local Browser Mode';
+            mb.className = 'adm-badge ' + (gasConnected ? 'adm-badge-on' : 'adm-badge-off');
+          }
+          var cs = document.getElementById('admConnStatus');
+          if (cs) cs.textContent = gasConnected ? ('เชื่อมต่อแล้ว: ' + state.settings.gas_web_app_url) : 'ยังไม่ได้เชื่อม GAS Web App URL (ทำงานแบบบันทึกในเบราว์เซอร์)';
+
+          var setVal = function (id, val) { var el = document.getElementById(id); if (el) el.value = val; };
+          setVal('admBoothName', state.settings.booth_name || '');
+          setVal('admEventName', state.settings.event_name || '');
+          setVal('admHeadline', state.settings.welcome_headline || '');
+          setVal('admCtaLabel', state.settings.welcome_cta_label || 'START');
+          setVal('admSubtitle', state.settings.welcome_subtitle || '');
+          setVal('admDriveFolderId', state.settings.drive_folder_id || '1803j-lPX2WNhkXJaPRbU5JUhRK8z74cj');
+          setVal('admMainBoothUrl', state.settings.main_booth_url || 'https://ais-pre-gbi7sb5pg7o34uqewjkwvs-375593623190.asia-east1.run.app');
+          setVal('admGasWebAppUrl', state.settings.gas_web_app_url || '');
+          setVal('admGasApiSecret', state.settings.gas_api_secret || '');
+
+          switchAdminTab(tabToOpen);
+        });
+      }
+
+      function escapeHtmlAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderAdminFrames() {
+        var grid = document.getElementById('admFrameGrid');
+        var cnt = document.getElementById('admFrameCount');
+        if (!grid) return;
+        if (cnt) cnt.textContent = String(ADMIN_ALL_FRAMES.length);
+        if (!ADMIN_ALL_FRAMES.length) {
+          grid.innerHTML = '<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--muted);">ยังไม่มีกรอบรูป กดปุ่มเลย์เอาต์ด้านบนหรือ "+ เพิ่มกรอบ Starter" ได้เลย</div>';
+          return;
+        }
+        grid.innerHTML = ADMIN_ALL_FRAMES.map(function (f) {
+          var active = f.is_active !== false;
+          var slotCount = Array.isArray(f.frame_layout) ? f.frame_layout.length : 0;
+          var filterLabel = f.photo_filter === 'vintage_bw_90s' ? 'ขาวดำฟิล์มยุค 90s' : 'ปกติ (Normal)';
+          return '<div class="adm-frame-card">' +
+            '<div class="adm-frame-thumb"><img src="' + (f.preview_url || '') + '" alt="' + escapeHtmlAttr(f.frame_name) + '" /></div>' +
+            '<div style="padding:14px;display:flex;flex-direction:column;gap:8px;flex:1;">' +
+              '<div>' +
+                '<div style="font-weight:700;font-size:15px;color:#09090b;">' + escapeHtmlAttr(f.frame_name) + '</div>' +
+                '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + escapeHtmlAttr(f.category || 'Multi-Shot') + ' · ' + slotCount + ' slot(s) · ' + (f.width || 0) + '×' + (f.height || 0) + '</div>' +
+                '<div style="font-size:12px;color:#52525b;margin-top:4px;">Filter: <strong>' + filterLabel + '</strong></div>' +
+              '</div>' +
+              '<div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+                '<button class="adm-badge ' + (active ? 'adm-badge-on' : 'adm-badge-off') + '" style="cursor:pointer;" onclick="toggleAdminFrameActive(\'' + f.frame_id + '\', ' + (!active) + ')">' + (active ? 'Active' : 'Inactive') + '</button>' +
+                '<button class="adm-btn-sm adm-btn-dark" style="margin-left:auto;" onclick="openFrameLayoutEditor(\'' + f.frame_id + '\')">Edit Layout</button>' +
+                '<button class="adm-btn-sm adm-btn-danger" onclick="deleteAdminFrame(\'' + f.frame_id + '\')">ลบ</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function toggleAdminFrameActive(frameId, nextActive) {
+        gasRun('toggleFrameActive', { frame_id: frameId, is_active: nextActive }).then(function () {
+          addAdminLog('TOGGLE_FRAME', frameId + ' -> ' + (nextActive ? 'Active' : 'Inactive'));
+          refreshKioskFramesSilent();
+          openAdmin('frames');
+          showAdmBanner(nextActive ? 'เปิดใช้งานกรอบนี้ใน Kiosk แล้ว' : 'ซ่อนกรอบนี้จาก Kiosk แล้ว', false);
+        });
+      }
+
+      var ADMIN_PENDING_DEL_FRAME = '';
+      function deleteAdminFrame(frameId) {
+        var found = ADMIN_ALL_FRAMES.find(function (f) { return f.frame_id === frameId; });
+        var name = found ? found.frame_name : frameId;
+        if (ADMIN_PENDING_DEL_FRAME !== frameId) {
+          ADMIN_PENDING_DEL_FRAME = frameId;
+          showAdmBanner('กดปุ่ม "ลบ" ที่กรอบ "' + name + '" อีกครั้งเพื่อยืนยันการลบ', true);
+          clearTimeout(window.__delResetTimer);
+          window.__delResetTimer = setTimeout(function () { ADMIN_PENDING_DEL_FRAME = ''; }, 5000);
+          return;
+        }
+        ADMIN_PENDING_DEL_FRAME = '';
+        gasRun('deleteFrameRecord', { frame_id: frameId }).then(function () {
+          addAdminLog('DELETE_FRAME', name);
+          refreshKioskFramesSilent();
+          openAdmin('frames');
+          showAdmBanner('ลบกรอบ "' + name + '" แล้ว', false);
+        });
+      }
+
+      function openFrameLayoutEditor(frameId) {
+        var f = ADMIN_ALL_FRAMES.find(function (item) { return item.frame_id === frameId; });
+        if (!f) return;
+        ED_STATE = {
+          frame_id: f.frame_id,
+          frame_name: f.frame_name || '',
+          category: f.category || 'Multi-Shot',
+          width: f.width || 1080,
+          height: f.height || 1920,
+          photo_filter: f.photo_filter === 'vintage_bw_90s' ? 'vintage_bw_90s' : 'none',
+          is_active: f.is_active !== false,
+          preview_url: f.preview_url || '',
+          slots: JSON.parse(JSON.stringify(Array.isArray(f.frame_layout) && f.frame_layout.length ? f.frame_layout : [{ id: 'slot-1', x: 8, y: 8, width: 84, height: 84, fit: 'cover' }])),
+        };
+        document.getElementById('edFrameName').value = ED_STATE.frame_name;
+        document.getElementById('edFrameCat').value = ED_STATE.category;
+        document.getElementById('edFrameFilter').value = ED_STATE.photo_filter;
+        document.getElementById('edFrameActive').checked = ED_STATE.is_active;
+        document.getElementById('edPngFile').value = '';
+        renderEditorPreview();
+        renderEditorSlotsList();
+        document.getElementById('admLayoutModal').classList.remove('hidden');
+      }
+
+      function closeFrameLayoutEditor() {
+        ED_STATE = null;
+        document.getElementById('admLayoutModal').classList.add('hidden');
+      }
+
+      function renderEditorPreview() {
+        if (!ED_STATE) return;
+        var stage = document.getElementById('edPreviewStage');
+        var img = document.getElementById('edPreviewImg');
+        var slotsEl = document.getElementById('edPreviewSlots');
+        stage.style.aspectRatio = ED_STATE.width + ' / ' + ED_STATE.height;
+        img.src = ED_STATE.preview_url || '';
+        slotsEl.innerHTML = ED_STATE.slots.map(function (sl, i) {
+          return '<div class="adm-slot-box" style="left:' + sl.x + '%;top:' + sl.y + '%;width:' + sl.width + '%;height:' + sl.height + '%;">#' + (i + 1) + '</div>';
+        }).join('');
+      }
+
+      function renderEditorSlotsList() {
+        if (!ED_STATE) return;
+        var list = document.getElementById('edSlotsList');
+        list.innerHTML = ED_STATE.slots.map(function (sl, i) {
+          return '<div style="padding:10px;border:1px solid var(--border);border-radius:11px;background:var(--surface);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:700;">' +
+              '<span>Slot #' + (i + 1) + '</span>' +
+              (ED_STATE.slots.length > 1 ? '<button type="button" class="adm-btn-sm adm-btn-danger" style="min-height:26px;padding:2px 8px;font-size:11px;" onclick="removeEditorSlot(' + i + ')">ลบ</button>' : '') +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">' +
+              '<label style="font-size:10px;color:var(--muted);">X %<input type="number" step="0.5" value="' + sl.x + '" style="min-height:32px;padding:4px 6px;font-size:12px;" oninput="updateEditorSlot(' + i + ', \'x\', this.value)" /></label>' +
+              '<label style="font-size:10px;color:var(--muted);">Y %<input type="number" step="0.5" value="' + sl.y + '" style="min-height:32px;padding:4px 6px;font-size:12px;" oninput="updateEditorSlot(' + i + ', \'y\', this.value)" /></label>' +
+              '<label style="font-size:10px;color:var(--muted);">W %<input type="number" step="0.5" value="' + sl.width + '" style="min-height:32px;padding:4px 6px;font-size:12px;" oninput="updateEditorSlot(' + i + ', \'width\', this.value)" /></label>' +
+              '<label style="font-size:10px;color:var(--muted);">H %<input type="number" step="0.5" value="' + sl.height + '" style="min-height:32px;padding:4px 6px;font-size:12px;" oninput="updateEditorSlot(' + i + ', \'height\', this.value)" /></label>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function updateEditorSlot(idx, field, val) {
+        if (!ED_STATE || !ED_STATE.slots[idx]) return;
+        var num = Number(val);
+        ED_STATE.slots[idx][field] = isFinite(num) ? Math.max(0, Math.min(100, num)) : 0;
+        renderEditorPreview();
+      }
+
+      function addEditorSlot() {
+        if (!ED_STATE) return;
+        var n = ED_STATE.slots.length + 1;
+        ED_STATE.slots.push({ id: 'slot-' + n, label: 'Shot ' + n, x: 10, y: 10, width: 40, height: 30, fit: 'cover' });
+        renderEditorSlotsList();
+        renderEditorPreview();
+      }
+
+      function removeEditorSlot(idx) {
+        if (!ED_STATE || ED_STATE.slots.length <= 1) return;
+        ED_STATE.slots.splice(idx, 1);
+        renderEditorSlotsList();
+        renderEditorPreview();
+      }
+
+      function regenerateEditorFramePng() {
+        if (!ED_STATE) return;
+        var bg = document.getElementById('edBgColor').value || '#FFFFFF';
+        var border = document.getElementById('edBorderColor').value || '#7A1C2C';
+        ED_STATE.preview_url = gpRenderFramePngDataUrl({ w: ED_STATE.width, h: ED_STATE.height, bg: bg, border: border, slots: ED_STATE.slots });
+        renderEditorPreview();
+      }
+
+      function replaceEditorFramePng(file) {
+        if (!file || !ED_STATE) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          var im = new Image();
+          im.onload = function () {
+            ED_STATE.width = im.naturalWidth || ED_STATE.width;
+            ED_STATE.height = im.naturalHeight || ED_STATE.height;
+            ED_STATE.preview_url = rd.result;
+            renderEditorPreview();
+          };
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      }
+
+      function saveFrameLayoutEditor() {
+        if (!ED_STATE) return;
+        var payload = {
+          frame_id: ED_STATE.frame_id,
+          frame_name: document.getElementById('edFrameName').value.trim() || ED_STATE.frame_name,
+          category: document.getElementById('edFrameCat').value.trim() || 'Multi-Shot',
+          width: ED_STATE.width,
+          height: ED_STATE.height,
+          frame_layout: ED_STATE.slots,
+          photo_filter: document.getElementById('edFrameFilter').value === 'vintage_bw_90s' ? 'vintage_bw_90s' : 'none',
+          is_active: document.getElementById('edFrameActive').checked,
+          pngBase64: ED_STATE.preview_url,
+        };
+        gasRun('updateFrameRecord', payload).then(function () {
+          addAdminLog('UPDATE_FRAME', payload.frame_name + ' (' + payload.frame_layout.length + ' slots)');
+          closeFrameLayoutEditor();
+          refreshKioskFramesSilent();
+          openAdmin('frames');
+          showAdmBanner('บันทึกเลย์เอาต์กรอบ "' + payload.frame_name + '" เรียบร้อยครับ', false);
+        });
+      }
+
+      function renderAdminSessions() {
+        var el = document.getElementById('admSessionsList');
+        if (!el) return;
+        gasRun('getStationFeedPayload').then(function (res) {
+          var sessions = (res && res.sessions) || [];
+          if (!sessions.length) {
+            el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px;">ยังไม่มีรอบถ่ายในเซสชันนี้</div>';
+            return;
+          }
+          el.innerHTML = sessions.map(function (s) {
+            return '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);">' +
+              '<div><div class="font-mono" style="font-size:13px;font-weight:700;">' + s.session_id + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);">' + escapeHtmlAttr(s.selected_frame_name || '') + ' · ' + ((s.media || []).length) + ' files · ' + new Date(s.created_at).toLocaleString() + '</div></div>' +
+              '<button class="adm-btn-sm adm-btn-dark" onclick="openStation()">เปิดใน Staff Station</button>' +
+            '</div>';
+          }).join('');
+        });
+      }
+
+      function renderAdminFiles() {
+        var grid = document.getElementById('admFilesGrid');
+        if (!grid) return;
+        gasRun('getStationFeedPayload').then(function (res) {
+          var allMedia = [];
+          ((res && res.sessions) || []).forEach(function (s) {
+            (s.media || []).forEach(function (m) { allMedia.push(m); });
+          });
+          if (!allMedia.length) {
+            grid.innerHTML = '<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--muted);font-size:13px;">ยังไม่มีไฟล์รูปภาพหรือวิดีโอในเซสชันนี้</div>';
+            return;
+          }
+          grid.innerHTML = allMedia.map(function (m) {
+            var isVid = isGasVideoMedia(m);
+            var preview = isVid
+              ? '<video src="' + m.drive_download_url + '" muted loop playsinline controls preload="metadata" style="max-width:100%;max-height:100%;"></video>'
+              : '<img src="' + m.drive_view_url + '" />';
+            return '<div class="adm-frame-card">' +
+              '<div class="adm-frame-thumb">' + preview + '</div>' +
+              '<div style="padding:12px;display:flex;flex-direction:column;gap:8px;">' +
+                '<div class="font-mono" style="font-size:11px;color:#52525b;word-break:break-all;">' + escapeHtmlAttr(m.file_name) + '</div>' +
+                '<div style="display:flex;gap:6px;">' +
+                  '<button class="adm-btn-sm adm-btn-dark" style="flex:1;" onclick="shareGasItems(\'' + m.session_id + '\', [\'' + m.media_id + '\'])">เข้า Photos</button>' +
+                  '<button class="adm-btn-sm adm-btn-danger" onclick="deleteAdminMedia(\'' + m.media_id + '\')">ลบ</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        });
+      }
+
+      function deleteAdminMedia(mediaId) {
+        gasRun('deleteMediaRecord', { media_id: mediaId }).then(function () {
+          addAdminLog('DELETE_MEDIA', mediaId);
+          renderAdminFiles();
+        });
+      }
+
+      function renderAdminLogs() {
+        var el = document.getElementById('admLogsList');
+        if (!el) return;
+        if (!ADMIN_LOGS.length) {
+          el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">ยังไม่มีประวัติการทำงาน</div>';
+          return;
+        }
+        el.innerHTML = ADMIN_LOGS.map(function (l) {
+          return '<div class="adm-log-row"><span style="color:var(--muted);">[' + l.time + ']</span><strong style="color:var(--accent);">' + escapeHtmlAttr(l.action) + '</strong><span>' + escapeHtmlAttr(l.detail) + '</span></div>';
+        }).join('');
+      }
+
+      function clearAdminLogs() {
+        ADMIN_LOGS = [];
+        renderAdminLogs();
       }
 
       function saveWelcomeSettings() {
@@ -2276,7 +3031,9 @@
         gasRun('updateSettingsBatch', payload).then(function (updated) {
           state.settings = updated;
           applySettingsToWelcome();
-          openAdmin();
+          addAdminLog('SAVE_SETTINGS', payload.booth_name);
+          openAdmin('settings');
+          showAdmBanner('บันทึกการตั้งค่าเรียบร้อยครับ', false);
         });
       }
 
@@ -2292,6 +3049,8 @@
           }).then(function (res) {
             state.settings[settingKey] = res.url;
             applySettingsToWelcome();
+            addAdminLog('UPLOAD_ASSET', settingKey);
+            showAdmBanner('อัปโหลดรูปเรียบร้อยครับ', false);
           });
         };
         rd.readAsDataURL(file);
@@ -2300,7 +3059,10 @@
       function initGasSheets() {
         var folderVal = document.getElementById('admDriveFolderId') ? document.getElementById('admDriveFolderId').value : '';
         gasRun('initializeDatabase', { drive_folder_id: folderVal }).then(function (res) {
-          document.getElementById('adminStatsText').textContent = 'Initialized Sheet: ' + res.spreadsheetId + ' · Drive Folder: ' + res.driveFolderId;
+          addAdminLog('INIT_GAS', res.spreadsheetId + ' / ' + res.driveFolderId);
+          showAdmBanner('ตรวจสอบการเชื่อมต่อแล้ว: ' + res.spreadsheetId, false);
+          var cs = document.getElementById('admConnStatus');
+          if (cs) cs.textContent = 'Sheet: ' + res.spreadsheetId + ' · Drive Folder: ' + res.driveFolderId;
         });
       }
 
@@ -2311,33 +3073,17 @@
           { name: 'Studio 4-Shot Grid (2×2)', cat: 'Multi-Shot', w: 1200, h: 1500, bg: '#FFFFFF', border: '#7A1C2C', slots: [{ id: 'slot-1', label: 'Shot 1', x: 6, y: 6, width: 42, height: 37, fit: 'cover' }, { id: 'slot-2', label: 'Shot 2', x: 52, y: 6, width: 42, height: 37, fit: 'cover' }, { id: 'slot-3', label: 'Shot 3', x: 6, y: 46, width: 42, height: 37, fit: 'cover' }, { id: 'slot-4', label: 'Shot 4', x: 52, y: 46, width: 42, height: 37, fit: 'cover' }] },
         ];
         Promise.all(presets.map(function (p) {
-          var c = document.createElement('canvas');
-          c.width = p.w; c.height = p.h;
-          var ctx = c.getContext('2d');
-          ctx.fillStyle = p.bg || '#FFFFFF';
-          ctx.fillRect(0, 0, p.w, p.h);
-          p.slots.forEach(function (sl) {
-            var sx = (sl.x / 100) * p.w, sy = (sl.y / 100) * p.h, sw = (sl.width / 100) * p.w, sh = (sl.height / 100) * p.h;
-            ctx.strokeStyle = p.border || '#7A1C2C';
-            ctx.lineWidth = 6;
-            ctx.strokeRect(sx - 3, sy - 3, sw + 6, sh + 6);
-            ctx.clearRect(sx, sy, sw, sh);
-          });
           return gasRun('saveFrameRecord', {
             frame_name: p.name, category: p.cat, width: p.w, height: p.h, frame_layout: p.slots,
-            pngBase64: c.toDataURL('image/png'), is_active: true
+            photo_filter: 'none', pngBase64: gpRenderFramePngDataUrl(p), is_active: true
           });
-        })).then(function () { bootstrap(); openAdmin(); });
+        })).then(function () {
+          addAdminLog('CREATE_STARTERS', 'Added 3 starter frames');
+          refreshKioskFramesSilent();
+          openAdmin('frames');
+          showAdmBanner('เพิ่มกรอบ Starter ทั้ง 3 แบบแล้วครับ', false);
+        });
       }
-
-      var GAS_LAYOUT_PRESETS = {
-        '3x1': { name: 'Studio 3-Shot Story (3×1)', cat: 'Multi-Shot', w: 1080, h: 1920, slots: [{ id: 'slot-1', x: 8, y: 4, width: 84, height: 26, fit: 'cover' }, { id: 'slot-2', x: 8, y: 32, width: 84, height: 26, fit: 'cover' }, { id: 'slot-3', x: 8, y: 60, width: 84, height: 26, fit: 'cover' }] },
-        '2x1': { name: 'Studio 2-Shot Story (2×1)', cat: 'Multi-Shot', w: 1080, h: 1920, slots: [{ id: 'slot-1', x: 8, y: 6, width: 84, height: 38, fit: 'cover' }, { id: 'slot-2', x: 8, y: 47, width: 84, height: 38, fit: 'cover' }] },
-        '1x2': { name: 'Gallery 2-Shot Duo (1×2)', cat: 'Multi-Shot', w: 1440, h: 960, slots: [{ id: 'slot-1', x: 5, y: 10, width: 43, height: 72, fit: 'cover' }, { id: 'slot-2', x: 52, y: 10, width: 43, height: 72, fit: 'cover' }] },
-        '2x2': { name: 'Studio 4-Shot Grid 3:4 (2×2)', cat: 'Multi-Shot', w: 1200, h: 1600, slots: [{ id: 'slot-1', x: 6, y: 6, width: 42, height: 37, fit: 'cover' }, { id: 'slot-2', x: 52, y: 6, width: 42, height: 37, fit: 'cover' }, { id: 'slot-3', x: 6, y: 46, width: 42, height: 37, fit: 'cover' }, { id: 'slot-4', x: 52, y: 46, width: 42, height: 37, fit: 'cover' }] },
-        '1x1': { name: 'Studio 1-Shot Portrait (1×1)', cat: 'Portrait', w: 960, h: 1200, slots: [{ id: 'slot-1', x: 7, y: 7, width: 86, height: 76, fit: 'cover' }] },
-        '4x1': { name: 'Studio 4-Shot Strip (4×1)', cat: 'Multi-Shot', w: 640, h: 1800, slots: [{ id: 'slot-1', x: 9, y: 4, width: 82, height: 19, fit: 'cover' }, { id: 'slot-2', x: 9, y: 26, width: 82, height: 19, fit: 'cover' }, { id: 'slot-3', x: 9, y: 48, width: 82, height: 19, fit: 'cover' }, { id: 'slot-4', x: 9, y: 70, width: 82, height: 19, fit: 'cover' }] }
-      };
 
       function createQuickGasPreset(presetKey) {
         var p = GAS_LAYOUT_PRESETS[presetKey];
@@ -2345,46 +3091,41 @@
         var theme = document.getElementById('gasQuickTheme') ? document.getElementById('gasQuickTheme').value : 'white';
         var bg = theme === 'noir' ? '#18181B' : '#FFFFFF';
         var border = theme === 'noir' ? '#F4F4F5' : '#7A1C2C';
-        var c = document.createElement('canvas');
-        c.width = p.w; c.height = p.h;
-        var ctx = c.getContext('2d');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, p.w, p.h);
-        p.slots.forEach(function (sl) {
-          var sx = (sl.x / 100) * p.w, sy = (sl.y / 100) * p.h, sw = (sl.width / 100) * p.w, sh = (sl.height / 100) * p.h;
-          ctx.strokeStyle = border;
-          ctx.lineWidth = 6;
-          ctx.strokeRect(sx - 3, sy - 3, sw + 6, sh + 6);
-          ctx.clearRect(sx, sy, sw, sh);
-        });
         var filterEl = document.getElementById('gasQuickFilter');
         var photoFilter = filterEl ? filterEl.value : 'none';
+        var name = (theme === 'noir' ? 'Noir ' : '') + p.name;
         gasRun('saveFrameRecord', {
-          frame_name: (theme === 'noir' ? 'Noir ' : '') + p.name,
+          frame_name: name,
           category: p.cat,
           width: p.w,
           height: p.h,
-          frame_layout: p.slots,
+          frame_layout: JSON.parse(JSON.stringify(p.slots)),
           photo_filter: photoFilter === 'vintage_bw_90s' ? 'vintage_bw_90s' : 'none',
-          pngBase64: c.toDataURL('image/png'),
+          pngBase64: gpRenderFramePngDataUrl({ w: p.w, h: p.h, bg: bg, border: border, slots: p.slots }),
           is_active: true
-        }).then(function () { bootstrap(); openAdmin(); });
+        }).then(function () {
+          addAdminLog('CREATE_PRESET', name);
+          refreshKioskFramesSilent();
+          openAdmin('frames');
+          showAdmBanner('สร้างกรอบ "' + name + '" ลงในบูธแล้วครับ', false);
+        });
       }
 
       function uploadCanvaFrame() {
         var file = document.getElementById('newFramePng').files[0];
-        if (!file) return;
+        if (!file) { showAdmBanner('กรุณาเลือกไฟล์ PNG พื้นใสก่อนครับ', true); return; }
         var presetKey = document.getElementById('newFramePreset').value;
         var filterEl = document.getElementById('newFrameFilter');
         var photoFilter = filterEl ? filterEl.value : 'none';
-        var layout = (GAS_LAYOUT_PRESETS[presetKey] || GAS_LAYOUT_PRESETS['1x1']).slots;
+        var layout = JSON.parse(JSON.stringify((GAS_LAYOUT_PRESETS[presetKey] || GAS_LAYOUT_PRESETS['1x1']).slots));
         var reader = new FileReader();
         reader.onload = function () {
           var img = new Image();
           img.onload = function () {
+            var name = document.getElementById('newFrameName').value.trim() || 'Canva Frame';
             gasRun('saveFrameRecord', {
-              frame_name: document.getElementById('newFrameName').value || 'Canva Frame',
-              category: document.getElementById('newFrameCat').value || 'Event',
+              frame_name: name,
+              category: document.getElementById('newFrameCat').value.trim() || 'Event',
               width: img.naturalWidth,
               height: img.naturalHeight,
               frame_layout: layout,
@@ -2392,8 +3133,12 @@
               pngBase64: reader.result,
               is_active: true,
             }).then(function () {
-              bootstrap();
-              openAdmin();
+              document.getElementById('newFramePng').value = '';
+              document.getElementById('newFrameName').value = '';
+              addAdminLog('UPLOAD_FRAME', name);
+              refreshKioskFramesSilent();
+              openAdmin('frames');
+              showAdmBanner('อัปโหลดกรอบ "' + name + '" เรียบร้อยครับ', false);
             });
           };
           img.src = reader.result;
