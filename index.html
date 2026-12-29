@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="description" content="แหลมงอบบู๊สบูธ — Digital Studio Photo Booth" />
     <title>แหลมงอบบู๊สบูธ — Digital Studio Photo Booth</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -175,10 +175,10 @@
         background-repeat: repeat; pointer-events: none; z-index: 3;
       }
       .crop-mask { position: absolute; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: rgba(122, 28, 44, 0.35); pointer-events: none; z-index: 4; }
-      .crop-frame-box { position: absolute; border: 2px solid rgba(255,255,255,0.95); box-shadow: 0 0 0 1px rgba(122,28,44,0.75); pointer-events: none; z-index: 5; }
+      .crop-frame-box { position: absolute; border: 2px solid rgba(255,255,255,0.95); box-shadow: 0 0 0 1px rgba(122, 28, 44, 0.75); pointer-events: none; z-index: 5; }
       .crop-tag {
         position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 6px;
-        background: rgba(122,28,44,0.88); color: #fff; font-size: 10px; font-weight: 600;
+        background: rgba(122, 28, 44, 0.88); color: #fff; font-size: 10px; font-weight: 600;
       }
       .countdown {
         position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 8px;
@@ -272,7 +272,7 @@
         padding:24px; box-shadow:0 24px 60px rgba(0,0,0,0.28);
       }
       .adm-slot-box {
-        position:absolute; border:2px dashed var(--accent); background:rgba(122,28,44,0.16);
+        position:absolute; border:2px dashed var(--accent); background:rgba(122, 28, 44, 0.16);
         display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px;
         text-shadow:0 1px 4px rgba(0,0,0,0.6); box-sizing:border-box;
       }
@@ -284,6 +284,100 @@
       .adm-btn-danger { background:#fff; border:1px solid #fecaca; color:#b91c1c; }
       .adm-btn-danger:hover { background:#fef2f2; }
       .adm-log-row { font-family:"JetBrains Mono",monospace; font-size:12px; padding:9px 12px; border-bottom:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+      /* Responsive Polish for Phone, Tablet/iPad & Desktop */
+      .shell {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      @media (max-width: 640px) {
+        .container { padding: 0 14px; }
+        .topbar { padding: 12px 14px; gap: 10px; flex-wrap: wrap; }
+        .brand { gap: 9px; flex: 1; min-width: 0; }
+        .brand-mark, .brand-logo { width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+        .brand-name { font-size: 16px; }
+        .nav-actions { gap: 6px; }
+        .nav-actions .btn-secondary { min-height: 36px; padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+        .hero { padding: 28px 14px 40px; }
+        .hero-title { font-size: clamp(28px, 8vw, 40px); }
+        .hero-sub { font-size: 15px; }
+        .btn-cta-xl { min-height: 54px; padding: 12px 26px; font-size: 17px; width: 100%; max-width: 320px; }
+        .card { padding: 14px; border-radius: 16px; }
+        .grid-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .frame-card { padding: 10px; border-radius: 14px; }
+        .cam-preview-card { max-width: 190px; padding: 10px; }
+        .cam-preview-stage { max-height: 38dvh; }
+        .stage-outer { min-height: 230px; max-height: 54dvh; border-radius: 18px; }
+        .stage-inner { max-height: 54dvh; }
+        .cam-shutter-bar { justify-content: center; gap: 10px; }
+        .cam-shutter-bar #shotLabel { width: 100%; text-align: center; }
+        .cam-shutter-bar #shootBtn { width: 100%; max-width: 320px; }
+        .preview-box { padding: 10px; border-radius: 18px; max-width: 100%; }
+        .preview-box img, .preview-box #previewGifStage { max-height: 60dvh; object-fit: contain; }
+        .tabs { width: 100%; justify-content: center; }
+        .tab-btn { flex: 1; padding: 6px 12px; }
+        .adm-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .adm-frame-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+        .adm-frame-thumb { height: 170px; padding: 10px; }
+        .adm-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .adm-kpi { padding: 14px; }
+        .adm-kpi-val { font-size: 24px; }
+        .adm-modal { padding: 16px; border-radius: 16px; max-height: 94dvh; }
+        .adm-modal-backdrop { padding: 10px; }
+        /* Prevent iOS Safari zoom on input focus */
+        input, select, textarea { font-size: 16px; }
+      }
+      @media (min-width: 641px) and (max-width: 959px) {
+        .container { padding: 0 20px; }
+        .topbar { padding: 16px 20px; }
+        .stage-outer { max-height: 58dvh; }
+        .stage-inner { max-height: 58dvh; }
+        .cam-preview-card { max-width: 220px; }
+        .adm-preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (max-width: 900px) {
+        .adm-sidebar {
+          display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+          gap: 6px; padding: 10px; align-items: center;
+        }
+        .adm-sb-head { display: none; }
+        .adm-tab-btn { flex-shrink: 0; white-space: nowrap; }
+        .adm-sidebar > div:last-child {
+          margin-top: 0 !important; padding-top: 0 !important; border-top: none !important;
+          flex-direction: row !important; width: auto !important; flex-shrink: 0; margin-left: auto;
+        }
+        .adm-sidebar > div:last-child button { width: auto !important; white-space: nowrap; }
+        #stationSessionList { max-height: 210px !important; }
+      }
+      #view-frames > div:first-child,
+      #view-preview > div:first-child {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .station-media-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+      }
+      @media (max-width: 640px) {
+        .station-media-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+      }
+
+      .adm-color-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+      .adm-color-swatch {
+        display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:11px;
+        border:2px solid var(--border); background:#fff; color:#18181b; font-size:12px; font-weight:600;
+        cursor:pointer; transition:border-color .12s, transform .1s;
+      }
+      .adm-color-swatch:hover { transform:translateY(-1px); border-color:#a1a1aa; }
+      .adm-color-swatch.active { border-color:#09090b; box-shadow:0 0 0 2px rgba(9,9,11,0.12); }
+      .adm-color-dot { width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,0.14); flex-shrink:0; }
     </style>
   </head>
   <body>
@@ -627,9 +721,12 @@
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
                 <div>
                   <h2 class="font-display" style="margin:0;font-size:24px;">File Manager</h2>
-                  <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">รูปภาพและคลิปทั้งหมดที่สร้างในเครื่องนี้</p>
+                  <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">บันทึกไว้ในเครื่องนาน 24 ชม. (ปิดจอ/รีเฟรชได้ไม่หาย) และจะลบอัตโนมัติเมื่อครบ 24 ชม.</p>
                 </div>
-                <button class="adm-btn-sm adm-btn-outline" onclick="renderAdminFiles()">รีเฟรช</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="adm-btn-sm adm-btn-outline" onclick="renderAdminFiles()">รีเฟรช</button>
+                  <button class="adm-btn-sm adm-btn-danger" onclick="clearAllLocalSavedMedia()">ล้างไฟล์ทั้งหมด</button>
+                </div>
               </div>
               <div id="admFilesGrid" class="adm-frame-grid"></div>
             </div>
@@ -647,6 +744,49 @@
               <div class="card">
                 <h3 class="font-display" style="margin:0 0 14px;">Welcome Screen &amp; Connection Settings</h3>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+                  <div style="grid-column:1 / -1;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                      <div>
+                        <label class="field-label" style="margin:0;font-size:13px;">สีของหน้า Welcome Screen (ไม่กระทบหน้ากล้องและ Admin)</label>
+                        <div style="font-size:12px;color:var(--muted);margin-top:2px;">เลือกธีมสำเร็จรูปหรือปรับสีพื้นหลัง ตัวอักษร และปุ่ม START ได้แยกกัน</div>
+                      </div>
+                      <button type="button" class="adm-btn-sm adm-btn-outline" onclick="applyWelcomeColorPreset('default')">คืนค่าขาว-แดงเดิม</button>
+                    </div>
+
+                    <div id="admWelcomePresets" class="adm-color-grid" style="margin-bottom:14px;"></div>
+
+                    <!-- Live Mini Welcome Preview -->
+                    <div id="admWelcomeMiniPreview" style="border-radius:14px;border:1px solid var(--border-strong);padding:20px 22px;margin-bottom:14px;transition:background .15s;">
+                      <div id="admMiniEyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;">Signature Event 2026</div>
+                      <div id="admMiniHeadline" class="font-display" style="font-size:20px;font-weight:700;line-height:1.15;margin-top:6px;max-width:420px;">Step in, strike a pose, and take the moment home.</div>
+                      <div style="margin-top:14px;">
+                        <span id="admMiniBtn" style="display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;">START &#8594;</span>
+                      </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+                      <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#3f3f46;">
+                        <span>พื้นหลัง Welcome</span>
+                        <input id="admWelcomeBgColor" type="color" value="#FFFFFF" style="width:100%;height:38px;min-height:38px;padding:2px;border-radius:9px;cursor:pointer;" oninput="updateWelcomeColorMiniPreview()" />
+                      </label>
+                      <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#3f3f46;">
+                        <span>ตัวอักษรหลัก (Headline)</span>
+                        <input id="admWelcomeTextColor" type="color" value="#09090B" style="width:100%;height:38px;min-height:38px;padding:2px;border-radius:9px;cursor:pointer;" oninput="updateWelcomeColorMiniPreview()" />
+                      </label>
+                      <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#3f3f46;">
+                        <span>ข้อความรอง (Eyebrow)</span>
+                        <input id="admWelcomeEyebrowColor" type="color" value="#7A1C2C" style="width:100%;height:38px;min-height:38px;padding:2px;border-radius:9px;cursor:pointer;" oninput="updateWelcomeColorMiniPreview()" />
+                      </label>
+                      <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#3f3f46;">
+                        <span>สีปุ่ม START</span>
+                        <input id="admWelcomeBtnColor" type="color" value="#7A1C2C" style="width:100%;height:38px;min-height:38px;padding:2px;border-radius:9px;cursor:pointer;" oninput="updateWelcomeColorMiniPreview()" />
+                      </label>
+                      <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#3f3f46;">
+                        <span>สีตัวอักษรปุ่ม START</span>
+                        <input id="admWelcomeBtnTextColor" type="color" value="#FFFFFF" style="width:100%;height:38px;min-height:38px;padding:2px;border-radius:9px;cursor:pointer;" oninput="updateWelcomeColorMiniPreview()" />
+                      </label>
+                    </div>
+                  </div>
                   <div>
                     <label class="field-label">Booth Name</label>
                     <input id="admBoothName" />
@@ -854,6 +994,11 @@
           main_booth_url: 'https://ais-pre-gbi7sb5pg7o34uqewjkwvs-375593623190.asia-east1.run.app',
           gas_web_app_url: '',
           gas_api_secret: '',
+          welcome_bg_color: '#FFFFFF',
+          welcome_text_color: '#09090B',
+          welcome_eyebrow_color: '#7A1C2C',
+          welcome_btn_color: '#7A1C2C',
+          welcome_btn_text_color: '#FFFFFF',
         };
       }
 
@@ -953,6 +1098,160 @@
             } catch (e) { resolve(false); }
           });
         });
+      }
+
+      function gpIdbDel(key) {
+        return gpOpenFramesDb().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction('kv', 'readwrite');
+              tx.objectStore('kv').delete(key);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        });
+      }
+
+      // 24-Hour Persistent Session & Media Storage (IndexedDB so photos + 15s videos fit safely without 5MB localStorage overflow)
+      var GP_RETENTION_MS = 24 * 60 * 60 * 1000;
+      var GP_MEDIA_INDEX_KEYS = {
+        sessions: 'boostbooth_gp_sessions_v1',
+        mediaMeta: 'boostbooth_gp_media_meta_v1',
+      };
+      var GP_SESSIONS_HYDRATED = false;
+      var GP_HYDRATE_PROMISE = null;
+
+      function gpFormatRemainingHours(expiresAt) {
+        var left = (Number(expiresAt) || 0) - Date.now();
+        if (left <= 0) return 'หมดอายุแล้ว';
+        var hrs = Math.floor(left / 3600000);
+        var mins = Math.max(1, Math.floor((left % 3600000) / 60000));
+        return hrs > 0 ? ('เหลือ ' + hrs + ' ชม. ' + mins + ' นาที') : ('เหลือ ' + mins + ' นาที');
+      }
+
+      function gpSaveRetentionSummaryToLocalStorage() {
+        try {
+          var totalMedia = Object.keys(GP_MEM.mediaBySession).reduce(function (acc, k) {
+            return acc + (GP_MEM.mediaBySession[k] || []).length;
+          }, 0);
+          localStorage.setItem('boostbooth_gp_retention_meta_v1', JSON.stringify({
+            sessions: GP_MEM.sessions.length,
+            media: totalMedia,
+            retention_hours: 24,
+            updated_at: new Date().toISOString(),
+          }));
+        } catch (e) {}
+      }
+
+      function gpPersistSessionIndex() {
+        var metaOnly = {};
+        Object.keys(GP_MEM.mediaBySession).forEach(function (sid) {
+          metaOnly[sid] = (GP_MEM.mediaBySession[sid] || []).map(function (m) {
+            return {
+              media_id: m.media_id,
+              session_id: m.session_id,
+              media_type: m.media_type,
+              file_name: m.file_name,
+              mime_type: m.mime_type,
+              file_size: m.file_size,
+              created_at: m.created_at,
+              expires_at: m.expires_at,
+            };
+          });
+        });
+        gpSaveRetentionSummaryToLocalStorage();
+        return Promise.all([
+          gpIdbSet(GP_MEDIA_INDEX_KEYS.sessions, GP_MEM.sessions),
+          gpIdbSet(GP_MEDIA_INDEX_KEYS.mediaMeta, metaOnly),
+        ]);
+      }
+
+      function gpBase64ToObjectUrl(base64, mime) {
+        try {
+          var bin = atob(base64);
+          var arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          return URL.createObjectURL(new Blob([arr], { type: mime || 'application/octet-stream' }));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function gpHydrateSessionsFromIdb(force) {
+        if (GP_SESSIONS_HYDRATED && !force) return Promise.resolve();
+        if (GP_HYDRATE_PROMISE && !force) return GP_HYDRATE_PROMISE;
+        GP_HYDRATE_PROMISE = Promise.all([
+          gpIdbGet(GP_MEDIA_INDEX_KEYS.sessions),
+          gpIdbGet(GP_MEDIA_INDEX_KEYS.mediaMeta),
+        ]).then(function (pair) {
+          var savedSessions = Array.isArray(pair[0]) ? pair[0] : [];
+          var savedMeta = (pair[1] && typeof pair[1] === 'object') ? pair[1] : {};
+          var now = Date.now();
+          var validSessions = [];
+          var expiredMediaIds = [];
+          var nextMediaBySession = {};
+          var loadJobs = [];
+
+          savedSessions.forEach(function (s) {
+            var createdMs = Date.parse(s.created_at || '') || now;
+            var expiresMs = Number(s.expires_at) || (createdMs + GP_RETENTION_MS);
+            var list = Array.isArray(savedMeta[s.session_id]) ? savedMeta[s.session_id] : [];
+            if (expiresMs <= now) {
+              list.forEach(function (m) { if (m && m.media_id) expiredMediaIds.push(m.media_id); });
+              return;
+            }
+            s.expires_at = expiresMs;
+            validSessions.push(s);
+            nextMediaBySession[s.session_id] = [];
+
+            list.forEach(function (m) {
+              if (!m || !m.media_id) return;
+              var mExp = Number(m.expires_at) || expiresMs;
+              if (mExp <= now) {
+                expiredMediaIds.push(m.media_id);
+                return;
+              }
+              loadJobs.push(
+                gpIdbGet('media:' + m.media_id).then(function (blobRec) {
+                  if (!blobRec || !blobRec.base64) return;
+                  var mime = normalizeGasMimeType(m.file_name, blobRec.mime_type || m.mime_type);
+                  var objUrl = gpBase64ToObjectUrl(blobRec.base64, mime);
+                  if (!objUrl) return;
+                  var item = Object.assign({}, m, {
+                    mime_type: mime,
+                    expires_at: mExp,
+                    drive_view_url: mime.indexOf('video/') === 0 ? objUrl : ('data:' + mime + ';base64,' + blobRec.base64),
+                    drive_download_url: objUrl,
+                  });
+                  GP_MEM.blobsByMediaId[m.media_id] = {
+                    base64: blobRec.base64,
+                    file_name: m.file_name,
+                    mime_type: mime,
+                  };
+                  nextMediaBySession[s.session_id].push(item);
+                })
+              );
+            });
+          });
+
+          // Clean expired blobs in background
+          expiredMediaIds.forEach(function (mid) { gpIdbDel('media:' + mid); });
+
+          return Promise.all(loadJobs).then(function () {
+            GP_MEM.sessions = validSessions;
+            GP_MEM.mediaBySession = nextMediaBySession;
+            GP_SESSIONS_HYDRATED = true;
+            if (expiredMediaIds.length > 0 || validSessions.length !== savedSessions.length) {
+              return gpPersistSessionIndex();
+            }
+            gpSaveRetentionSummaryToLocalStorage();
+          });
+        }).catch(function () {
+          GP_SESSIONS_HYDRATED = true;
+        });
+        return GP_HYDRATE_PROMISE;
       }
 
       function gpLoadFramesAsync() {
@@ -1075,7 +1374,8 @@
       }
 
       function gpRunLocal(fn, arg) {
-        return gpLoadFramesAsync().then(function (loadedFrames) {
+        return Promise.all([gpLoadFramesAsync(), gpHydrateSessionsFromIdb(false)]).then(function (initPair) {
+          var loadedFrames = initPair[0];
           return new Promise(function (resolve) {
             var settings = gpLoadSettings();
             var frames = loadedFrames || [];
@@ -1100,9 +1400,11 @@
               selected_frame_name: fObj ? fObj.frame_name : '',
               session_status: 'capturing',
               created_at: new Date().toISOString(),
+              expires_at: Date.now() + GP_RETENTION_MS,
             };
             GP_MEM.sessions.unshift(session);
             GP_MEM.mediaBySession[sid] = [];
+            gpPersistSessionIndex();
             GP_MEM.gasSessionReady[sid] = gpPostToGasIfConfigured('createSession', {
               session_id: session.session_id,
               download_token: session.download_token,
@@ -1127,9 +1429,12 @@
               drive_download_url: objUrl,
               created_at: new Date().toISOString(),
             };
+            item.expires_at = Date.now() + GP_RETENTION_MS;
             GP_MEM.blobsByMediaId[mid] = { base64: info.base64, file_name: arg.file_name, mime_type: normMime };
             if (!GP_MEM.mediaBySession[arg.session_id]) GP_MEM.mediaBySession[arg.session_id] = [];
             GP_MEM.mediaBySession[arg.session_id].push(item);
+            gpIdbSet('media:' + mid, { media_id: mid, session_id: arg.session_id, file_name: arg.file_name, mime_type: normMime, base64: info.base64, size: info.size, expires_at: item.expires_at });
+            gpPersistSessionIndex();
             var readyP = GP_MEM.gasSessionReady[arg.session_id] || Promise.resolve(null);
             readyP.then(function () { return gpPostToGasIfConfigured('uploadMedia', arg); });
             resolve(item);
@@ -1137,7 +1442,7 @@
           }
           if (fn === 'updateSessionStatus') {
             var ts = GP_MEM.sessions.find(function (s) { return s.session_id === (arg && arg.session_id); });
-            if (ts) ts.session_status = arg.session_status;
+            if (ts) { ts.session_status = arg.session_status; gpPersistSessionIndex(); }
             var readyP2 = GP_MEM.gasSessionReady[arg && arg.session_id] || Promise.resolve(null);
             readyP2.then(function () { return gpPostToGasIfConfigured('updateSessionStatus', arg); });
             resolve({ ok: true });
@@ -1266,7 +1571,18 @@
               GP_MEM.mediaBySession[sidKey] = (GP_MEM.mediaBySession[sidKey] || []).filter(function (m) { return String(m.media_id) !== String(dmid); });
             });
             if (dmid && GP_MEM.blobsByMediaId[dmid]) delete GP_MEM.blobsByMediaId[dmid];
+            if (dmid) gpIdbDel('media:' + dmid);
+            gpPersistSessionIndex();
             gpPostToGasIfConfigured('deleteMedia', arg);
+            resolve({ ok: true });
+            return;
+          }
+          if (fn === 'clearAllLocalMedia') {
+            Object.keys(GP_MEM.blobsByMediaId).forEach(function (mid) { gpIdbDel('media:' + mid); });
+            GP_MEM.sessions = [];
+            GP_MEM.mediaBySession = {};
+            GP_MEM.blobsByMediaId = {};
+            gpPersistSessionIndex();
             resolve({ ok: true });
             return;
           }
@@ -1300,6 +1616,121 @@
           if (el) el.classList.toggle('hidden', v !== id);
         });
         document.getElementById('navKioskBtn').classList.toggle('hidden', id === 'welcome' || id === 'download');
+        state.activeViewId = id;
+        applyWelcomeColorsOnly(state.settings || {}, id === 'welcome');
+      }
+
+      var WELCOME_COLOR_PRESETS = {
+        default: { name: 'ขาว-แดงเดิม', bg: '#FFFFFF', text: '#09090B', eyebrow: '#7A1C2C', btn: '#7A1C2C', btnText: '#FFFFFF' },
+        noir:    { name: 'ดำมินิมอล (Noir)', bg: '#18181B', text: '#FAFAFA', eyebrow: '#E4E4E7', btn: '#FFFFFF', btnText: '#18181B' },
+        navy:    { name: 'น้ำเงินหรู (Navy)', bg: '#0F2537', text: '#F8FAFC', eyebrow: '#93C5FD', btn: '#E2E8F0', btnText: '#0F2537' },
+        forest:  { name: 'เขียวพาสเทล', bg: '#F0F5F2', text: '#143328', eyebrow: '#1B4D3E', btn: '#1B4D3E', btnText: '#FFFFFF' },
+        cream:   { name: 'ครีมทอง (Warm)', bg: '#FBF6EE', text: '#292018', eyebrow: '#92400E', btn: '#78350F', btnText: '#FFFBEB' },
+        rose:    { name: 'ชมพูซอฟต์ (Rose)', bg: '#FDF2F4', text: '#3F1D2B', eyebrow: '#9D4E6C', btn: '#9D4E6C', btnText: '#FFFFFF' }
+      };
+
+      function safeHexColor(val, fallback) {
+        var s = String(val || '').trim();
+        return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : fallback;
+      }
+
+      function hexToRgbaStr(hex, alpha) {
+        var clean = safeHexColor(hex, '#FFFFFF').slice(1);
+        var r = parseInt(clean.slice(0, 2), 16);
+        var g = parseInt(clean.slice(2, 4), 16);
+        var b = parseInt(clean.slice(4, 6), 16);
+        return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+      }
+
+      function renderWelcomeColorPresets() {
+        var el = document.getElementById('admWelcomePresets');
+        if (!el) return;
+        var curBg = safeHexColor(document.getElementById('admWelcomeBgColor') ? document.getElementById('admWelcomeBgColor').value : '#FFFFFF', '#FFFFFF');
+        var curBtn = safeHexColor(document.getElementById('admWelcomeBtnColor') ? document.getElementById('admWelcomeBtnColor').value : '#7A1C2C', '#7A1C2C');
+        el.innerHTML = Object.keys(WELCOME_COLOR_PRESETS).map(function (key) {
+          var p = WELCOME_COLOR_PRESETS[key];
+          var isAct = p.bg === curBg && p.btn === curBtn;
+          return '<button type="button" class="adm-color-swatch' + (isAct ? ' active' : '') + '" onclick="applyWelcomeColorPreset(\'' + key + '\')">' +
+            '<span class="adm-color-dot" style="background:linear-gradient(135deg,' + p.bg + ' 50%,' + p.btn + ' 50%);"></span>' +
+            '<span>' + p.name + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function applyWelcomeColorPreset(key) {
+        var p = WELCOME_COLOR_PRESETS[key] || WELCOME_COLOR_PRESETS.default;
+        var set = function (id, val) { var el = document.getElementById(id); if (el) el.value = val; };
+        set('admWelcomeBgColor', p.bg);
+        set('admWelcomeTextColor', p.text);
+        set('admWelcomeEyebrowColor', p.eyebrow);
+        set('admWelcomeBtnColor', p.btn);
+        set('admWelcomeBtnTextColor', p.btnText);
+        updateWelcomeColorMiniPreview();
+      }
+
+      function updateWelcomeColorMiniPreview() {
+        var bg = safeHexColor(document.getElementById('admWelcomeBgColor') ? document.getElementById('admWelcomeBgColor').value : '#FFFFFF', '#FFFFFF');
+        var txt = safeHexColor(document.getElementById('admWelcomeTextColor') ? document.getElementById('admWelcomeTextColor').value : '#09090B', '#09090B');
+        var eye = safeHexColor(document.getElementById('admWelcomeEyebrowColor') ? document.getElementById('admWelcomeEyebrowColor').value : '#7A1C2C', '#7A1C2C');
+        var btn = safeHexColor(document.getElementById('admWelcomeBtnColor') ? document.getElementById('admWelcomeBtnColor').value : '#7A1C2C', '#7A1C2C');
+        var btnTxt = safeHexColor(document.getElementById('admWelcomeBtnTextColor') ? document.getElementById('admWelcomeBtnTextColor').value : '#FFFFFF', '#FFFFFF');
+
+        var box = document.getElementById('admWelcomeMiniPreview');
+        if (box) box.style.background = bg;
+        var eEl = document.getElementById('admMiniEyebrow');
+        if (eEl) { eEl.style.color = eye; eEl.textContent = (document.getElementById('admEventName') && document.getElementById('admEventName').value) || 'Signature Event 2026'; }
+        var hEl = document.getElementById('admMiniHeadline');
+        if (hEl) { hEl.style.color = txt; hEl.textContent = (document.getElementById('admHeadline') && document.getElementById('admHeadline').value) || 'Step in, strike a pose, and take the moment home.'; }
+        var bEl = document.getElementById('admMiniBtn');
+        if (bEl) { bEl.style.background = btn; bEl.style.color = btnTxt; bEl.innerHTML = (((document.getElementById('admCtaLabel') && document.getElementById('admCtaLabel').value) || 'START') + ' &#8594;'); }
+        renderWelcomeColorPresets();
+      }
+
+      function applyWelcomeColorsOnly(s, isWelcomeActive) {
+        var bg = safeHexColor(s.welcome_bg_color, '#FFFFFF');
+        var txt = safeHexColor(s.welcome_text_color, '#09090B');
+        var eye = safeHexColor(s.welcome_eyebrow_color, '#7A1C2C');
+        var btn = safeHexColor(s.welcome_btn_color, '#7A1C2C');
+        var btnTxt = safeHexColor(s.welcome_btn_text_color, '#FFFFFF');
+
+        var eyeEl = document.getElementById('welcomeEventEyebrow');
+        if (eyeEl) eyeEl.style.color = eye;
+        var headEl = document.getElementById('welcomeHeadline');
+        if (headEl) headEl.style.color = txt;
+        var subEl = document.getElementById('welcomeSubtitle');
+        if (subEl) subEl.style.color = hexToRgbaStr(txt, 0.72);
+        var btnEl = document.getElementById('welcomeStartBtn');
+        if (btnEl) {
+          btnEl.style.background = btn;
+          btnEl.style.color = btnTxt;
+          btnEl.style.boxShadow = '0 12px 24px -8px ' + hexToRgbaStr(btn, 0.32);
+        }
+
+        // Apply custom background ONLY when Welcome Screen is active (keep all other screens crisp white!)
+        var shell = document.getElementById('appShell');
+        var topbar = document.querySelector('.topbar');
+        var brandName = document.getElementById('boothTitle');
+        if (shell) {
+          if (isWelcomeActive) {
+            shell.style.backgroundColor = bg;
+            if (s.welcome_bg_url) {
+              shell.style.backgroundImage = 'linear-gradient(' + hexToRgbaStr(bg, 0.78) + ', ' + hexToRgbaStr(bg, 0.90) + '), url(' + s.welcome_bg_url + ')';
+              shell.style.backgroundSize = 'cover';
+              shell.style.backgroundPosition = 'center';
+            } else {
+              shell.style.backgroundImage = '';
+            }
+            var rgbClean = bg.slice(1);
+            var lum = (0.299 * parseInt(rgbClean.slice(0,2),16) + 0.587 * parseInt(rgbClean.slice(2,4),16) + 0.114 * parseInt(rgbClean.slice(4,6),16)) / 255;
+            if (topbar) topbar.style.borderBottomColor = lum < 0.5 ? 'rgba(255,255,255,0.14)' : 'var(--border)';
+            if (brandName) brandName.style.color = lum < 0.5 ? '#FAFAFA' : '#09090B';
+          } else {
+            shell.style.backgroundColor = '#FFFFFF';
+            shell.style.backgroundImage = '';
+            if (topbar) topbar.style.borderBottomColor = 'var(--border)';
+            if (brandName) brandName.style.color = '#09090B';
+          }
+        }
       }
 
       function applySettingsToWelcome() {
@@ -1330,14 +1761,7 @@
           mark.classList.remove('hidden');
         }
 
-        var shell = document.getElementById('appShell');
-        if (s.welcome_bg_url) {
-          shell.style.backgroundImage = 'linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.95)), url(' + s.welcome_bg_url + ')';
-          shell.style.backgroundSize = 'cover';
-          shell.style.backgroundPosition = 'center';
-        } else {
-          shell.style.backgroundImage = '';
-        }
+        applyWelcomeColorsOnly(s, !state.activeViewId || state.activeViewId === 'welcome');
 
         document.getElementById('noFramesWarning').classList.toggle('hidden', state.frames.length > 0);
         document.getElementById('welcomeStartBtn').disabled = state.frames.length === 0;
@@ -2345,8 +2769,8 @@
         }
         el.classList.remove('hidden');
         el.textContent = text;
-        el.style.background = done ? '#ecfdf5' : '#fdf2f4';
-        el.style.borderColor = done ? '#a7f3d0' : '#f5cdd4';
+        el.style.background = done ? '#ecfdf5' : 'var(--tint)';
+        el.style.borderColor = done ? '#a7f3d0' : 'var(--border-strong)';
         el.style.color = done ? '#065f46' : 'var(--accent)';
       }
 
@@ -2389,7 +2813,7 @@
               if (pane && !document.getElementById('bgVideoStatusBanner')) {
                 var banner = document.createElement('div');
                 banner.id = 'bgVideoStatusBanner';
-                banner.style.cssText = 'padding:10px 14px;margin-bottom:12px;border-radius:12px;border:1px solid #f5cdd4;background:#fdf2f4;color:var(--accent);font-size:13px;font-weight:600;';
+                banner.style.cssText = 'padding:10px 14px;margin-bottom:12px;border-radius:12px;border:1px solid var(--border-strong);background:var(--tint);color:var(--accent);font-size:13px;font-weight:600;';
                 banner.textContent = 'รูปภาพพร้อม AirDrop แล้ว! กำลังสร้างคลิปวน 15 วินาทีอยู่เบื้องหลัง...';
                 pane.insertBefore(banner, pane.firstChild);
               }
@@ -2693,7 +3117,7 @@
         var photoCount = mediaList.filter(function (m) { return !isGasBrokenMedia(m) && !isGasVideoMedia(m); }).length;
         var videoCount = mediaList.filter(function (m) { return !isGasBrokenMedia(m) && isGasVideoMedia(m); }).length;
         pane.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
-          '<div><strong class="font-mono">' + s.session_id + '</strong><div style="font-size:12px;color:var(--muted);">' + (frameName || s.selected_frame_name || '') + '</div></div>' +
+          '<div><strong class="font-mono">' + s.session_id + '</strong><div style="font-size:12px;color:var(--muted);">' + (frameName || s.selected_frame_name || '') + (s.expires_at ? (' · เก็บในเครื่อง 24 ชม. (' + gpFormatRemainingHours(s.expires_at) + ')') : '') + '</div></div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
             '<button id="stationSharePhotosBtn" class="btn-primary' + (photoCount > 0 && videoCount > 0 ? '' : ' hidden') + '" style="min-height:42px;padding:8px 16px;font-size:13px;" onclick="shareSelectedStationFiles(\'' + s.session_id + '\', \'photos\')">AirDrop รูปเข้า Photos</button>' +
             '<button id="stationShareVideosBtn" class="btn-secondary' + (photoCount > 0 && videoCount > 0 ? '' : ' hidden') + '" style="min-height:42px;padding:8px 14px;font-size:13px;color:var(--accent);border-color:var(--accent);" onclick="shareSelectedStationFiles(\'' + s.session_id + '\', \'videos\')">AirDrop คลิป MP4</button>' +
@@ -2709,7 +3133,7 @@
             '<div style="display:flex;gap:8px;"><button class="btn-secondary" style="min-height:32px;padding:4px 10px;font-size:12px;" onclick="selectAllStationMedia(true)">เลือกทั้งหมด</button>' +
             '<button class="btn-secondary" style="min-height:32px;padding:4px 10px;font-size:12px;" onclick="selectAllStationMedia(false)">ล้างที่เลือก</button></div>' +
           '</div>' +
-          '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;">' +
+          '<div class="station-media-grid">' +
           mediaList.map(function (m) {
             var broken = isGasBrokenMedia(m);
             var checked = !broken && Boolean((window.__stationSelectedIds || {})[String(m.media_id)]);
@@ -2881,6 +3305,12 @@
           setVal('admMainBoothUrl', state.settings.main_booth_url || 'https://ais-pre-gbi7sb5pg7o34uqewjkwvs-375593623190.asia-east1.run.app');
           setVal('admGasWebAppUrl', state.settings.gas_web_app_url || '');
           setVal('admGasApiSecret', state.settings.gas_api_secret || '');
+          setVal('admWelcomeBgColor', safeHexColor(state.settings.welcome_bg_color, '#FFFFFF'));
+          setVal('admWelcomeTextColor', safeHexColor(state.settings.welcome_text_color, '#09090B'));
+          setVal('admWelcomeEyebrowColor', safeHexColor(state.settings.welcome_eyebrow_color, '#7A1C2C'));
+          setVal('admWelcomeBtnColor', safeHexColor(state.settings.welcome_btn_color, '#7A1C2C'));
+          setVal('admWelcomeBtnTextColor', safeHexColor(state.settings.welcome_btn_text_color, '#FFFFFF'));
+          updateWelcomeColorMiniPreview();
 
           switchAdminTab(tabToOpen);
         });
@@ -3119,7 +3549,7 @@
           el.innerHTML = sessions.map(function (s) {
             return '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);">' +
               '<div><div class="font-mono" style="font-size:13px;font-weight:700;">' + s.session_id + '</div>' +
-              '<div style="font-size:12px;color:var(--muted);">' + escapeHtmlAttr(s.selected_frame_name || '') + ' · ' + ((s.media || []).length) + ' files · ' + new Date(s.created_at).toLocaleString() + '</div></div>' +
+              '<div style="font-size:12px;color:var(--muted);">' + escapeHtmlAttr(s.selected_frame_name || '') + ' · ' + ((s.media || []).length) + ' files · ' + new Date(s.created_at).toLocaleString() + (s.expires_at ? (' · <span style="color:var(--accent);font-weight:600;">' + gpFormatRemainingHours(s.expires_at) + '</span>') : '') + '</div></div>' +
               '<button class="adm-btn-sm adm-btn-dark" onclick="openStation()">เปิดใน Staff Station</button>' +
             '</div>';
           }).join('');
@@ -3164,6 +3594,24 @@
         });
       }
 
+      var ADMIN_PENDING_CLEAR_MEDIA = false;
+      function clearAllLocalSavedMedia() {
+        if (!ADMIN_PENDING_CLEAR_MEDIA) {
+          ADMIN_PENDING_CLEAR_MEDIA = true;
+          showAdmBanner('กดปุ่ม "ล้างไฟล์ทั้งหมด" อีกครั้งเพื่อยืนยันการลบรูป/คลิปที่เก็บไว้ในเครื่อง', true);
+          clearTimeout(window.__clearMediaTimer);
+          window.__clearMediaTimer = setTimeout(function () { ADMIN_PENDING_CLEAR_MEDIA = false; }, 5000);
+          return;
+        }
+        ADMIN_PENDING_CLEAR_MEDIA = false;
+        gasRun('clearAllLocalMedia').then(function () {
+          addAdminLog('CLEAR_ALL_MEDIA', 'Cleared 24h local media cache');
+          renderAdminFiles();
+          renderAdminSessions();
+          showAdmBanner('ล้างรูปและคลิปทั้งหมดในเครื่องเรียบร้อยแล้วครับ', false);
+        });
+      }
+
       function renderAdminLogs() {
         var el = document.getElementById('admLogsList');
         if (!el) return;
@@ -3193,6 +3641,11 @@
           main_booth_url: mainUrlEl ? mainUrlEl.value : '',
           gas_web_app_url: document.getElementById('admGasWebAppUrl') ? document.getElementById('admGasWebAppUrl').value.trim() : '',
           gas_api_secret: document.getElementById('admGasApiSecret') ? document.getElementById('admGasApiSecret').value.trim() : '',
+          welcome_bg_color: safeHexColor(document.getElementById('admWelcomeBgColor') ? document.getElementById('admWelcomeBgColor').value : '#FFFFFF', '#FFFFFF'),
+          welcome_text_color: safeHexColor(document.getElementById('admWelcomeTextColor') ? document.getElementById('admWelcomeTextColor').value : '#09090B', '#09090B'),
+          welcome_eyebrow_color: safeHexColor(document.getElementById('admWelcomeEyebrowColor') ? document.getElementById('admWelcomeEyebrowColor').value : '#7A1C2C', '#7A1C2C'),
+          welcome_btn_color: safeHexColor(document.getElementById('admWelcomeBtnColor') ? document.getElementById('admWelcomeBtnColor').value : '#7A1C2C', '#7A1C2C'),
+          welcome_btn_text_color: safeHexColor(document.getElementById('admWelcomeBtnTextColor') ? document.getElementById('admWelcomeBtnTextColor').value : '#FFFFFF', '#FFFFFF'),
         };
         gasRun('updateSettingsBatch', payload).then(function (updated) {
           state.settings = updated;
